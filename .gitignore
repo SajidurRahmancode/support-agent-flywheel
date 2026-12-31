@@ -1,0 +1,51 @@
+# Environment
+.venv/
+.env
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Testing / typing / lint caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Project runtime artifacts
+runs/
+.cache/
+*.sqlite
+*.sqlite3
+*.db
+!src/flywheel/world/seed.sqlite
+
+# Reports are committed (they are the portfolio artifacts), but not their scratch
+reports/scratch/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Mermaid diagram validation scratch
+.mmdcheck/
+
+# Local-only agent rules
+CLAUDE.local.md
+
+# Local-only rebuild tooling
+scripts/

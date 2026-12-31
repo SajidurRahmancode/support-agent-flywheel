@@ -1,0 +1,88 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "support-agent-flywheel"
+version = "0.1.0"
+description = "An airline support agent wrapped in a deterministic evaluation flywheel: DB-state grading, pass^k reliability, failure taxonomy, CI regression gate."
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+license = { text = "MIT" }
+
+dependencies = [
+    # Agent loop
+    "langgraph==1.3.6",
+    "langgraph-checkpoint-sqlite>=2.0,<3.0",
+    # LLM transport (OpenRouter is OpenAI-compatible)
+    "openai==3.77.0",
+    "tenacity>=9.0,<10.0",
+    # Config + schemas
+    "pydantic==2.14.4",
+    "pydantic-settings>=2.7,<3.0",
+    "pyyaml>=6.0,<7.0",
+    # Fake world
+    "faker>=33.0",
+    # Metrics + reporting
+    "numpy>=2.0,<3.0",
+    "pandas>=2.2,<3.0",
+    "matplotlib>=3.9,<4.0",
+    # Tracing
+    "opentelemetry-sdk>=1.29,<2.0",
+    "opentelemetry-api>=1.29,<2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3,<9.0",
+    "pytest-asyncio>=0.25,<2.0",
+    "pytest-cov>=6.0,<9.0",
+    "ruff>=0.8,<1.0",
+    "mypy>=1.14,<2.0",
+    "types-pyyaml>=6.0",
+    "pandas-stubs>=2.2",
+    "pre-commit>=4.0,<5.0",
+]
+
+[project.scripts]
+flywheel = "flywheel.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+flywheel = ["world/*.sql", "world/*.md", "scenarios/seeds/**/*.yaml"]
+
+# ---------------------------------------------------------------------------
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "-q --strict-markers"
+markers = [
+    "llm: requires a live OPENROUTER_API_KEY and spends money (deselect with -m 'not llm')",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "A", "C4", "SIM", "RUF"]
+ignore = ["E501"]  # line length is handled by the formatter
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
+
+[tool.mypy]
+python_version = "3.11"
+packages = ["flywheel"]
+mypy_path = "src"
+strict = true
+warn_unreachable = true
+disallow_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = ["faker.*", "matplotlib.*", "langgraph.*"]
+ignore_missing_imports = true
