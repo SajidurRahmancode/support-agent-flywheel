@@ -12,6 +12,7 @@ SQLite connection, which is not serialisable into a checkpoint.
 
 from __future__ import annotations
 
+import logging
 import operator
 from dataclasses import dataclass
 from typing import Annotated, Any, TypedDict
@@ -20,7 +21,10 @@ from langgraph.graph import END, START, StateGraph
 
 from flywheel.config import Settings
 from flywheel.llm import Completion, LLMClient
+from flywheel.obs import ROLE_AGENT, log_extra, role_context
 from flywheel.tools.registry import ToolContext, ToolRegistry
+
+log = logging.getLogger(__name__)
 
 
 class AgentState(TypedDict):
@@ -64,15 +68,16 @@ def build_agent_graph(
     tool_schemas = registry.schemas()
 
     async def model_node(state: AgentState) -> dict[str, Any]:
-        completion = await client.complete(
-            model=settings.agent_model,
-            messages=[{"role": "system", "content": system_prompt}, *state["messages"]],
-            tools=tool_schemas,
-            # No temperature: the Claude 4.6+ family rejects it (HTTP 400).
-            # Depth is controlled by effort instead.
-            effort=settings.agent_effort,
-            max_tokens=settings.agent_max_tokens,
-        )
+        with role_context(ROLE_AGENT):
+            completion = await client.complete(
+                model=settings.agent_model,
+                messages=[{"role": "system", "content": system_prompt}, *state["messages"]],
+                tools=tool_schemas,
+                # No temperature: the Claude 4.6+ family rejects it (HTTP 400).
+                # Depth is controlled by effort instead.
+                effort=settings.agent_effort,
+                max_tokens=settings.agent_max_tokens,
+            )
         sink.append(completion)
 
         message: dict[str, Any] = {"role": "assistant", "content": completion.content or ""}
@@ -93,6 +98,14 @@ def build_agent_graph(
         for call in last.get("tool_calls", []):
             fn = call["function"]
             outcome = registry.dispatch(ctx, fn["name"], fn.get("arguments", "{}"))
+            if not outcome.ok:
+                log.info(
+                    "tool %s refused: %s", fn["name"], outcome.violation or outcome.error,
+                    extra=log_extra(
+                        event="tool_refused", tool=fn["name"],
+                        violation=outcome.violation, error=outcome.error,
+                    ),
+                )
             results.append(
                 {
                     "role": "tool",
@@ -108,6 +121,10 @@ def build_agent_graph(
             return END
         if state["tool_rounds"] >= max_tool_rounds:
             # Budget spent. Stop rather than loop; the trace records the cap.
+            log.warning(
+                "tool-round cap of %d reached; ending the turn", max_tool_rounds,
+                extra=log_extra(event="tool_round_cap", cap=max_tool_rounds),
+            )
             return END
         return "tools"
 

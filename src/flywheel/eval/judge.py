@@ -33,6 +33,7 @@ from pydantic import BaseModel, Field
 from flywheel.config import Settings
 from flywheel.eval.metrics import ClassifierScore, score_judge
 from flywheel.llm import Completion
+from flywheel.obs import ROLE_JUDGE, role_context
 from flywheel.sim.user import SupportsComplete
 
 #: Below this many labels, interval width swamps the estimate.
@@ -142,15 +143,16 @@ class ToneJudge:
         self.prompt = build_judge_prompt(few_shot)
 
     async def judge(self, transcript: str) -> ToneVerdict:
-        completion: Completion = await self.client.complete(
-            model=self.settings.judge_model,
-            messages=[
-                {"role": "system", "content": self.prompt},
-                {"role": "user", "content": transcript},
-            ],
-            temperature=self.settings.judge_temperature,
-            max_tokens=self.settings.judge_max_tokens,
-        )
+        with role_context(ROLE_JUDGE):
+            completion: Completion = await self.client.complete(
+                model=self.settings.judge_model,
+                messages=[
+                    {"role": "system", "content": self.prompt},
+                    {"role": "user", "content": transcript},
+                ],
+                temperature=self.settings.judge_temperature,
+                max_tokens=self.settings.judge_max_tokens,
+            )
         return _parse_verdict(completion)
 
 
