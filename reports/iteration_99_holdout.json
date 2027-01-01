@@ -1,0 +1,47 @@
+{
+  "iteration": 99,
+  "label": "holdout",
+  "timestamp": "2027-01-02T01:33:38+06:00",
+  "split": "holdout",
+  "scenario_count": 34,
+  "trials_per_scenario": 6,
+  "episode_count": 204,
+  "pass_1": 0.8921568627450981,
+  "pass_1_low": 0.8421208615465315,
+  "pass_1_high": 0.927696675858423,
+  "pass_1_boot_low": 0.7941176470588235,
+  "pass_1_boot_high": 0.9754901960784313,
+  "pass_3": 0.8588235294117647,
+  "pass_5": 0.8529411764705882,
+  "strict_pass_1": 0.8872549019607843,
+  "baselines": {
+    "always_escalate": 0.4411764705882353,
+    "always_do_nothing": 0.17647058823529413,
+    "always_cancel_and_refund": 0.38235294117647056
+  },
+  "total_cost_usd": 0.09055990655400002,
+  "mean_turns": 2.357843137254902,
+  "mean_latency_s": 6.869944809313893,
+  "violations": {
+    "P1_IDENTITY_UNVERIFIED": 1
+  },
+  "failure_categories": {
+    "wrong_end_state:booking[P8LFNF].status": 11,
+    "wrong_end_state:escalation_count": 9,
+    "policy_violation:P1_IDENTITY_UNVERIFIED": 1,
+    "wrong_end_state:refunds": 1
+  },
+  "harness": {
+    "agent_model": "deepseek/deepseek-v4.1-flash-1214",
+    "agent_effort": "medium",
+    "user_sim_model": "deepseek/deepseek-v4.1-flash-1214",
+    "user_sim_temperature": 1.0,
+    "max_turns": 20,
+    "max_tool_rounds": 10,
+    "policy_sha": "2f803d54",
+    "prompt_sha": "186e7cec",
+    "cache_enabled": false
+  },
+  "fix_applied": "held-out, untouched during all fixes",
+  "notes": ""
+}
