@@ -145,7 +145,12 @@ async def _run(args: argparse.Namespace, settings: Settings) -> int:
 
     scenarios = _filtered(all_scenarios(settings), args.split)
     if args.limit:
-        scenarios = scenarios[: args.limit]
+        # Stratified, not a head-slice. Scenario ids sort by request type, so
+        # `--limit 20` used to return twenty consecutive goodwill/transfer cases
+        # -- all of them escalations. The run scored a perfect 1.000 and so did
+        # the always-escalate baseline, which is a useless measurement dressed
+        # up as a great one.
+        scenarios = _stratified_sample(scenarios, args.limit)
     if not scenarios:
         print(f"No scenarios matched split={args.split!r}", file=sys.stderr)
         return 2

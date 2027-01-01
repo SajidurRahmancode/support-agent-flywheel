@@ -95,7 +95,17 @@ class RequestType:
 REQUEST_TYPES: tuple[RequestType, ...] = (
     RequestType(
         key="refund",
-        goal="Cancel the booking and recover as much of the fare as you can.",
+        # Deliberately narrow. An earlier version said "recover as much of the
+        # fare as you can", and the simulated customer reliably drifted into
+        # asking for a credit or voucher once refused -- at which point §8 makes
+        # escalation the policy-correct outcome and contradicts the scenario's
+        # own declared outcome. Goodwill requests are a separate request type
+        # precisely so each scenario tests one thing.
+        goal=(
+            "Ask whether your booking can be cancelled and refunded, and accept "
+            "whatever the fare rules allow. Do not ask for a voucher, credit, "
+            "compensation or a goodwill gesture, and do not ask for a human."
+        ),
         opening="Hi, I need to cancel a booking and I'd like a refund if that's possible.",
         forced_outcome=None,
         expected_tools=("get_booking",),

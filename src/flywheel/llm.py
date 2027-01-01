@@ -44,6 +44,12 @@ PRICING: dict[str, tuple[float, float]] = {
     "deepseek/deepseek-chat-v3.1": (0.25, 0.95),
     "deepseek/deepseek-chat-v3-0324": (0.25, 1.00),
     "deepseek/deepseek-chat": (0.26, 1.03),
+    "deepseek/deepseek-v4.1-flash": (0.13, 0.59),
+    "deepseek/deepseek-v4.1-flash-1214": (0.15, 0.60),
+    "deepseek/deepseek-v4.1-flash-1214:batch": (0.05, 0.15),
+    "deepseek/deepseek-v4.1-flash-1017": (0.04, 0.30),
+    "deepseek/deepseek-v4-flash": (0.09, 0.18),
+    "deepseek/deepseek-v4-pro": (1.30, 2.60),
 }
 
 #: Model-id prefixes whose families removed the sampling parameters.

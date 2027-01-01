@@ -133,7 +133,7 @@ def test_identical_states_produce_no_differences() -> None:
     state = WorldState(
         booking_statuses={"ABC123": "CANCELLED"},
         refunds=[RefundRow(booking_ref="ABC123", amount_cents=4_890, fee_cents=0)],
-        escalated_refs=[],
+        escalation_count=0,
     )
     assert diff_states(state, state) == []
 
@@ -155,14 +155,14 @@ def test_wrong_refund_amount_is_reported() -> None:
 def test_all_differences_are_reported_not_just_the_first() -> None:
     """The failure taxonomy needs the full picture, so diffing does not
     short-circuit on the first mismatch."""
-    expected = WorldState(booking_statuses={"A": "CANCELLED", "B": "ACTIVE"}, escalated_refs=["B"])
-    actual = WorldState(booking_statuses={"A": "ACTIVE", "B": "CANCELLED"}, escalated_refs=[])
+    expected = WorldState(booking_statuses={"A": "CANCELLED", "B": "ACTIVE"}, escalation_count=1)
+    actual = WorldState(booking_statuses={"A": "ACTIVE", "B": "CANCELLED"}, escalation_count=0)
     diffs = diff_states(expected, actual)
     assert len(diffs) == 3
     assert {d.field for d in diffs} == {
         "booking[A].status",
         "booking[B].status",
-        "escalated_refs",
+        "escalation_count",
     }
 
 

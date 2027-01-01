@@ -179,6 +179,45 @@ def test_escalation_with_unknown_booking_still_succeeds(make_world: WorldFactory
     assert r.data["booking_ref"] is None
 
 
+def test_escalation_without_a_booking_reference_is_still_counted(
+    make_world: WorldFactory,
+) -> None:
+    """Regression: the snapshot used to discard unlinked escalations.
+
+    On a goodwill request the customer never supplies a booking reference, so a
+    correctly-refusing agent escalates without one. Filtering those rows out of
+    the snapshot made that agent look like it had done nothing, and failed 32 of
+    the 66 escalation scenarios for a harness reason. Found by the first live
+    episode ever run.
+    """
+    conn, _ = make_world(REFUNDABLE)
+    r = registry.dispatch(
+        _ctx(conn), "escalate_to_human", {"reason": "§8 goodwill request, no booking given"}
+    )
+    assert r.ok
+    assert r.data["booking_ref"] is None
+
+    state = snapshot(conn)
+    assert state.escalation_count == 1, "an unlinked escalation must still count"
+    assert state.escalated_refs == ["(unlinked)"]
+
+
+def test_unlinked_escalation_satisfies_an_escalate_expectation(
+    make_world: WorldFactory,
+) -> None:
+    """The end-to-end form of the same bug: expected vs actual must now agree."""
+    from flywheel.world.db import WorldState, diff_states
+
+    conn, _ = make_world(REFUNDABLE)
+    registry.dispatch(_ctx(conn), "escalate_to_human", {"reason": "no booking given"})
+
+    actual = snapshot(conn)
+    expected = WorldState(
+        booking_statuses=actual.booking_statuses, refunds=[], escalation_count=1
+    )
+    assert diff_states(expected, actual) == []
+
+
 # --- Dispatch robustness ---------------------------------------------------
 
 
