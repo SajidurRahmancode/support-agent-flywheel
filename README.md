@@ -821,10 +821,26 @@ Controls, built in rather than retrofitted:
 
 I would rather be precise about this than imply more than is true.
 
+### Measured
+
+First live sweep, `deepseek/deepseek-v4.1-flash-1214` in all three roles:
+
+| | Tuning split | Held out |
+| --- | ---: | ---: |
+| Episodes | 125 × 6 = **750** | 34 × 6 = **204** |
+| `pass^1` | **0.965** [0.950, 0.976] | **0.892** [0.842, 0.928] |
+| `pass^3` | **0.929** | **0.859** |
+| Best degenerate baseline | 0.408 | 0.441 |
+| Margin over the floor | **+0.557** | **+0.451** |
+| Cost | $0.2982 | $0.0906 |
+
+Spend attribution: agent 85.7%, customer simulator 14.3%. Full breakdown and
+caveats in [`reports/`](reports/).
+
 **Verified, offline, in CI, for nothing:**
 
-- 615 tests, ruff clean, mypy `--strict` clean across 35 source files, whole suite
-  in ~7s
+- 632 tests, ruff clean, mypy `--strict` clean across 36 source files, whole
+  suite in ~6s
 - the policy precedence matrix, by hand, including §6 overriding both §4 and §5
 - `pass^k` / `pass@k` / Wilson against hand-computed values
 - all 159 scenarios satisfiable under the guards
@@ -832,16 +848,22 @@ I would rather be precise about this than imply more than is true.
 - the cost ceiling aborting a sweep mid-run
 - the full runner end to end, driven by scripted models
 - a do-nothing agent scoring exactly the degenerate floor
+- episode context surviving concurrent asyncio tasks
 
-**Not yet measured:**
+**Still not measured, or known-flawed:**
 
-- **Any real agent performance number.** No live sweep has run — that needs an API
-  key and real spend. `reports/` ships empty and there is no success-rate chart,
-  because there is nothing honest to put in it yet.
-- **The flywheel's iterations.** It is a *process*; running it means reading ~100
-  traces by hand per round. The tooling is here; the rounds are not.
-- **The tone judge.** `labels/judge_labels.jsonl` ships 24 **authored fixtures**,
-  not human labels, and `validate_judge()` deliberately refuses to certify them.
+- **No success-rate chart.** A chart needs two *comparable* full-suite runs on
+  one split; there is one. Plotting the earlier 24-scenario dev slice beside it
+  would draw a trend through two different suites.
+- **No flywheel iteration yet.** The first live run spent its findings on
+  *measurement* bugs, not agent behaviour — four of them, all of which failed a
+  correct agent. The agent-improvement loop has not started.
+- **The holdout split is mis-drawn.** Its 7.3-point gap is not overfitting:
+  nothing was tuned. The authored scenarios reserved for it are the ones
+  deliberately written as the hardest in the suite, so the two numbers are not
+  comparable. The split needs re-drawing.
+- **The tone judge is not citable.** 24 authored fixtures, not human labels, and
+  `validate_judge()` refuses to certify them.
 
 The harness self-test proves the harness is correct. It cannot prove the agent is
 good — a different and strictly downstream question, and conflating the two is

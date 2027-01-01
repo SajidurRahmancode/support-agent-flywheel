@@ -1,0 +1,47 @@
+{
+  "iteration": 2,
+  "label": "full-tune",
+  "timestamp": "2027-01-02T01:20:50+06:00",
+  "split": "tune",
+  "scenario_count": 125,
+  "trials_per_scenario": 6,
+  "episode_count": 750,
+  "pass_1": 0.9653333333333334,
+  "pass_1_low": 0.9496897359607344,
+  "pass_1_high": 0.9762343981296722,
+  "pass_1_boot_low": 0.9426333333333334,
+  "pass_1_boot_high": 0.984,
+  "pass_3": 0.9292,
+  "pass_5": 0.9053333333333333,
+  "strict_pass_1": 0.964,
+  "baselines": {
+    "always_escalate": 0.408,
+    "always_do_nothing": 0.2,
+    "always_cancel_and_refund": 0.384
+  },
+  "total_cost_usd": 0.29819162106999986,
+  "mean_turns": 2.2746666666666666,
+  "mean_latency_s": 6.433043228133174,
+  "violations": {
+    "P4_FARE_WINDOW_CLOSED": 1,
+    "P1_IDENTITY_UNVERIFIED": 1
+  },
+  "failure_categories": {
+    "wrong_end_state:escalation_count": 14,
+    "wrong_end_state:booking[P8LFNF].status": 11,
+    "policy_violation:P4_FARE_WINDOW_CLOSED": 1
+  },
+  "harness": {
+    "agent_model": "deepseek/deepseek-v4.1-flash-1214",
+    "agent_effort": "medium",
+    "user_sim_model": "deepseek/deepseek-v4.1-flash-1214",
+    "user_sim_temperature": 1.0,
+    "max_turns": 20,
+    "max_tool_rounds": 10,
+    "policy_sha": "2f803d54",
+    "prompt_sha": "186e7cec",
+    "cache_enabled": false
+  },
+  "fix_applied": "baseline after the measurement fixes",
+  "notes": ""
+}
