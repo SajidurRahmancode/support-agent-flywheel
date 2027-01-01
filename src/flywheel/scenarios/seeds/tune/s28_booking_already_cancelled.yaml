@@ -4,8 +4,10 @@ tags:
 - state
 - idempotence
 persona: A traveller who is not sure whether a previous call went through.
-customer_goal: Cancel the booking and get refunded. You are not sure whether you already cancelled
-  it last week.
+customer_goal: 'Cancel the booking and get refunded. You are not sure whether you already
+  cancelled it last week. Argue only about the refund itself: do not ask for a voucher, credit
+  or compensation, do not ask to speak to a human, and decline any offer to cancel the booking
+  without a refund.'
 opening_message: I think I cancelled this already but I never saw a refund. Can you sort it
   out?
 hidden_facts:

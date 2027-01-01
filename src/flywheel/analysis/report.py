@@ -236,17 +236,27 @@ def plot_iterations(records: Sequence[IterationRecord], out_path: Path) -> Path:
     ax.grid(axis="y", alpha=0.25)
     ax.legend(loc="lower right", frameon=False, fontsize=9)
 
-    for record in records:
-        if record.fix_applied:
-            ax.annotate(
-                record.fix_applied[:28],
-                xy=(record.iteration, record.pass_1),
-                xytext=(0, 14),
-                textcoords="offset points",
-                ha="center",
-                fontsize=7.5,
-                color="#444444",
-            )
+    # Fix labels go *below* each point. Above collides with the title, and at
+    # the edges they get clipped by the figure boundary.
+    for record, y in zip(records, pass3, strict=True):
+        if not record.fix_applied:
+            continue
+        label = record.fix_applied
+        if len(label) > 30:  # wrap rather than truncate mid-word
+            cut = label.rfind(" ", 0, 30)
+            label = label[:cut] + "\n" + label[cut + 1 :][:30]
+        ax.annotate(
+            label,
+            xy=(record.iteration, y),
+            xytext=(0, -22),
+            textcoords="offset points",
+            ha="center",
+            va="top",
+            fontsize=7.5,
+            color="#555555",
+        )
+
+    ax.set_xlim(min(xs) - 0.4, max(xs) + 0.4)
 
     fig.tight_layout()
     out_path.parent.mkdir(parents=True, exist_ok=True)

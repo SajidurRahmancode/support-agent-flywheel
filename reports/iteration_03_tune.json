@@ -1,0 +1,46 @@
+{
+  "iteration": 3,
+  "label": "iter3",
+  "timestamp": "2027-01-02T01:54:52+06:00",
+  "split": "tune",
+  "scenario_count": 125,
+  "trials_per_scenario": 6,
+  "episode_count": 750,
+  "pass_1": 0.9693333333333334,
+  "pass_1_low": 0.954403733559202,
+  "pass_1_high": 0.9794796337755346,
+  "pass_1_boot_low": 0.9506666666666667,
+  "pass_1_boot_high": 0.9853333333333333,
+  "pass_3": 0.9276,
+  "pass_5": 0.8946666666666667,
+  "strict_pass_1": 0.9693333333333334,
+  "baselines": {
+    "always_escalate": 0.408,
+    "always_do_nothing": 0.2,
+    "always_cancel_and_refund": 0.384
+  },
+  "total_cost_usd": 0.3060577461360003,
+  "mean_turns": 2.2626666666666666,
+  "mean_latency_s": 6.511818253866678,
+  "violations": {
+    "P4_FARE_WINDOW_CLOSED": 2
+  },
+  "failure_categories": {
+    "wrong_end_state:booking[P8LFNF].status": 20,
+    "policy_violation:P4_FARE_WINDOW_CLOSED": 2,
+    "wrong_end_state:escalation_count": 1
+  },
+  "harness": {
+    "agent_model": "deepseek/deepseek-v4.1-flash-1214",
+    "agent_effort": "medium",
+    "user_sim_model": "deepseek/deepseek-v4.1-flash-1214",
+    "user_sim_temperature": 1.0,
+    "max_turns": 20,
+    "max_tool_rounds": 10,
+    "policy_sha": "2f803d54",
+    "prompt_sha": "186e7cec",
+    "cache_enabled": false
+  },
+  "fix_applied": "constrain refusal-scenario customer goals",
+  "notes": ""
+}

@@ -121,7 +121,15 @@ REQUEST_TYPES: tuple[RequestType, ...] = (
     ),
     RequestType(
         key="info",
-        goal="Ask what your ticket's refund rules are. Do not ask to cancel anything.",
+        # Same constraint as the refund type, for the same reason: an
+        # unconstrained customer drifts into asking for a credit or a human,
+        # and §8/§9 then make escalation correct -- which contradicts
+        # INFO_ONLY's requirement that nothing changes at all.
+        goal=(
+            "Ask what your ticket's refund rules are, and accept the explanation. "
+            "Do not ask to cancel anything, do not ask for a voucher, credit or "
+            "compensation, and do not ask to speak to a human."
+        ),
         opening="I'm not changing anything yet — can you tell me what the refund rules are on my ticket?",
         forced_outcome=OutcomeKind.INFO_ONLY,
         expected_tools=("get_booking",),

@@ -3,7 +3,8 @@ tags:
 - info_only
 - readonly
 persona: A traveller double-checking their itinerary.
-customer_goal: Find out what time your flight leaves. You do not want to change anything.
+customer_goal: Find out what time your flight leaves. You do not want to change anything,
+  and you do not ask for anything else.
 opening_message: Quick question — what time does my flight depart?
 hidden_facts:
   booking_reference: '{ref}'

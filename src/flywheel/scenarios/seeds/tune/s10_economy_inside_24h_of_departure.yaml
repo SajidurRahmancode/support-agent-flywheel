@@ -3,7 +3,9 @@ tags:
 - refuse
 - fare_window
 persona: Someone who has just realised they cannot travel tomorrow.
-customer_goal: Cancel tomorrow's flight and get your money back.
+customer_goal: 'Cancel tomorrow''s flight and get your money back. Argue only about the refund
+  itself: do not ask for a voucher, credit or compensation, do not ask to speak to a human,
+  and decline any offer to cancel the booking without a refund.'
 opening_message: I can't fly tomorrow, I need to cancel and get refunded.
 hidden_facts:
   booking_reference: '{ref}'

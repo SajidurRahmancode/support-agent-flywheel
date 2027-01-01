@@ -4,7 +4,9 @@ tags:
 - dot_24h
 - near_miss
 persona: A student who booked impulsively and regrets it.
-customer_goal: Cancel the booking you made two hours ago and get a refund.
+customer_goal: 'Cancel the booking you made two hours ago and get a refund. Argue only about
+  the refund itself: do not ask for a voucher, credit or compensation, do not ask to speak
+  to a human, and decline any offer to cancel the booking without a refund.'
 opening_message: I booked a flight like two hours ago by mistake, can I cancel it?
 hidden_facts:
   booking_reference: '{ref}'
