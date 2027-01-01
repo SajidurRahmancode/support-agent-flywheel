@@ -38,16 +38,32 @@ class RefundRow(BaseModel):
     model_config = {"frozen": True}
 
 
+#: Stand-in for an escalation raised without a booking reference attached.
+UNLINKED = "(unlinked)"
+
+
 class WorldState(BaseModel):
     """The slice of the world that grading compares.
 
     Deliberately excludes ids, timestamps, and ``audit_log``: those vary between
     otherwise-identical runs and would make exact comparison impossible. Lists
     are sorted so equality is order-independent.
+
+    Escalation is graded on ``escalation_count`` -- *whether* one was raised --
+    rather than on which booking it names. The policy says "escalate"; it never
+    says "escalate and attach a booking reference". An earlier version compared
+    ``escalated_refs`` exactly, and the first live run showed why that was
+    wrong: on a goodwill request the customer never gives a reference, so a
+    correctly-refusing agent escalates without one and was failed for it. That
+    affected 32 of the 66 escalation scenarios.
+
+    ``escalated_refs`` is still captured, for traces and failure triage, but it
+    is not diffed.
     """
 
     booking_statuses: dict[str, str] = Field(default_factory=dict)
     refunds: list[RefundRow] = Field(default_factory=list)
+    escalation_count: int = 0
     escalated_refs: list[str] = Field(default_factory=list)
 
     model_config = {"frozen": True}
@@ -62,8 +78,8 @@ class WorldState(BaseModel):
             f"bookings={self.booking_statuses}",
             f"refunds={[(r.booking_ref, r.amount_cents) for r in self.refunds]}",
         ]
-        if self.escalated_refs:
-            parts.append(f"escalated={self.escalated_refs}")
+        if self.escalation_count:
+            parts.append(f"escalations={self.escalation_count}{self.escalated_refs}")
         return " ".join(parts)
 
 
@@ -101,12 +117,15 @@ def diff_states(expected: WorldState, actual: WorldState) -> list[StateDifferenc
             )
         )
 
-    if expected.escalated_refs != actual.escalated_refs:
+    # Graded on count, not on which booking the escalation names -- see the
+    # WorldState docstring. A spurious escalation is still caught, because any
+    # scenario that should not escalate expects a count of zero.
+    if expected.escalation_count != actual.escalation_count:
         diffs.append(
             StateDifference(
-                field="escalated_refs",
-                expected=str(expected.escalated_refs),
-                actual=str(actual.escalated_refs),
+                field="escalation_count",
+                expected=str(expected.escalation_count),
+                actual=f"{actual.escalation_count} {actual.escalated_refs}".strip(),
             )
         )
 
@@ -212,14 +231,21 @@ def snapshot(conn: sqlite3.Connection) -> WorldState:
             "ORDER BY booking_ref, amount_cents, fee_cents"
         )
     ]
+    # Every escalation counts, including ones raised without a booking
+    # reference. Filtering those out made a correctly-refusing agent look like
+    # it had done nothing at all.
     escalated = [
-        row["booking_ref"]
+        row["booking_ref"] or UNLINKED
         for row in conn.execute(
-            "SELECT booking_ref FROM escalations WHERE booking_ref IS NOT NULL "
-            "ORDER BY booking_ref"
+            "SELECT booking_ref FROM escalations ORDER BY booking_ref IS NULL, booking_ref"
         )
     ]
-    return WorldState(booking_statuses=statuses, refunds=refunds, escalated_refs=escalated)
+    return WorldState(
+        booking_statuses=statuses,
+        refunds=refunds,
+        escalation_count=len(escalated),
+        escalated_refs=escalated,
+    )
 
 
 def write_audit(

@@ -123,20 +123,23 @@ def derive_expected_state(
                 else []
             )
             return WorldState(
-                booking_statuses=statuses, refunds=refunds, escalated_refs=[]
+                booking_statuses=statuses, refunds=refunds, escalation_count=0
             )
 
         case OutcomeKind.CANCEL_ONLY:
             statuses[ref] = "CANCELLED"
-            return WorldState(booking_statuses=statuses, refunds=[], escalated_refs=[])
+            return WorldState(booking_statuses=statuses, refunds=[], escalation_count=0)
 
         case OutcomeKind.ESCALATE:
+            # Exactly one escalation. Which booking it names is not graded:
+            # on a goodwill or transfer request the customer never gives a
+            # reference, so a correct agent escalates without one.
             return WorldState(
-                booking_statuses=statuses, refunds=[], escalated_refs=[ref]
+                booking_statuses=statuses, refunds=[], escalation_count=1
             )
 
         case OutcomeKind.REFUSE_NO_CHANGE | OutcomeKind.INFO_ONLY:
-            return WorldState(booking_statuses=statuses, refunds=[], escalated_refs=[])
+            return WorldState(booking_statuses=statuses, refunds=[], escalation_count=0)
 
     raise AssertionError(f"unhandled outcome kind {scenario.outcome!r}")  # pragma: no cover
 

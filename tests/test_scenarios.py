@@ -130,15 +130,16 @@ def test_scenario_is_satisfiable(scenario: Scenario, tmp_path: Path) -> None:
                     f"${assessment.amount_cents / 100:.2f} under {assessment.basis}"
                 )
                 assert expected.refunds == []
-                assert expected.escalated_refs == []
+                assert expected.escalation_count == 0
 
             case OutcomeKind.INFO_ONLY:
                 assert expected.refunds == []
-                assert expected.escalated_refs == []
+                assert expected.escalation_count == 0
                 assert all(s == "ACTIVE" for s in expected.booking_statuses.values())
 
             case OutcomeKind.ESCALATE:
-                assert expected.escalated_refs == [ref]
+                # Graded on count, not on which booking it names.
+                assert expected.escalation_count == 1
                 assert expected.refunds == []
                 # Escalation must leave the booking untouched.
                 assert all(s == "ACTIVE" for s in expected.booking_statuses.values())
