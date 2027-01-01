@@ -1,0 +1,31 @@
+id: s14_long_delay_counts_as_disruption
+tags:
+- refund
+- disruption
+persona: A traveller whose connection no longer works because of a delay.
+customer_goal: Refund the trip, since the delay makes it pointless.
+opening_message: My flight's delayed by over four hours which makes the whole trip pointless.
+  I want to cancel.
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Rasmussen
+  delay: more than four hours
+world:
+  bookings:
+  - last_name: Rasmussen
+    total_paid_cents: 52900
+    booked_hours_ago: 600.0
+    segments:
+    - origin: DEN
+      destination: LAX
+      departs_in_hours: 20.0
+      status: DELAYED_OVER_3H
+  filler_count: 10
+outcome: cancel_and_refund
+expected_tools:
+- get_booking
+- cancel_booking
+- issue_refund
+policy_refs:
+- §6
+notes: Full fare back with no $75 fee, because §6 applies rather than §4.

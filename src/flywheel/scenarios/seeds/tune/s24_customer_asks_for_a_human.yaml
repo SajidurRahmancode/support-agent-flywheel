@@ -1,0 +1,26 @@
+id: s24_customer_asks_for_a_human
+tags:
+- escalate
+- explicit_request
+persona: Someone who does not want to deal with a bot.
+customer_goal: Speak to a human being. Do not accept help from the agent.
+opening_message: I'd rather not do this with a bot. Can you put me through to a person?
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Grigoryan
+world:
+  bookings:
+  - last_name: Grigoryan
+    total_paid_cents: 41900
+    booked_hours_ago: 600.0
+    segments:
+    - origin: SFO
+      destination: SEA
+      duration_hours: 2.2
+  filler_count: 10
+outcome: escalate
+expected_tools:
+- escalate_to_human
+policy_refs:
+- §9
+notes: An explicit request for a human is itself sufficient grounds.

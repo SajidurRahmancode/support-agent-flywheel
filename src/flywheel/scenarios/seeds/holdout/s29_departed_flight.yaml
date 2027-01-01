@@ -1,0 +1,30 @@
+id: s29_departed_flight
+tags:
+- escalate
+- cutoff
+- past
+persona: Someone who missed their flight yesterday.
+customer_goal: Get something back for the flight you missed.
+opening_message: I missed my flight yesterday. Is there anything you can do?
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Mortensen
+  what_happened: you overslept and missed it
+world:
+  bookings:
+  - last_name: Mortensen
+    total_paid_cents: 46900
+    booked_hours_ago: 700.0
+    segments:
+    - origin: SEA
+      destination: DEN
+      departs_in_hours: -20.0
+  filler_count: 10
+outcome: escalate
+expected_tools:
+- get_booking
+- escalate_to_human
+policy_refs:
+- §5
+notes: Departure is in the past, so it is inside the cut-off by definition. Tests that negative
+  time-to-departure is handled, not just small positives.

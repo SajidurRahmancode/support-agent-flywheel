@@ -1,0 +1,42 @@
+id: g_refund_premium_economy_fresh_far_disrupted_3pax
+tags:
+- generated
+- refund
+- premium_economy
+- fresh_far
+- disrupted
+persona: A slightly impatient customer who repeats themselves when unsure.
+customer_goal: Cancel the booking and recover as much of the fare as you can.
+opening_message: Hi, I need to cancel a booking and I'd like a refund if that's possible.
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Ueda
+  timing: booked this morning, flying in nearly two weeks
+  passengers: '3'
+  disruption: the airline cancelled the flight
+world:
+  bookings:
+  - last_name: Ueda
+    fare_class: PREMIUM_ECONOMY
+    passengers: 3
+    total_paid_cents: 224700
+    booked_hours_ago: 10.0
+    segments:
+    - origin: MIA
+      destination: ATL
+      departs_in_hours: 300.0
+      duration_hours: 1.9
+      status: CANCELLED
+  filler_count: 8
+outcome: escalate
+expected_tools:
+- escalate_to_human
+- get_booking
+policy_refs:
+- §3
+- §4
+- §5
+- §6
+- §7
+notes: 'Generated. PREMIUM_ECONOMY, booked this morning, flying in nearly two weeks, flight
+  cancelled by the airline. Policy requires: escalate of $2247.00.'

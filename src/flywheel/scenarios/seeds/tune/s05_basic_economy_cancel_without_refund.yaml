@@ -1,0 +1,29 @@
+id: s05_basic_economy_cancel_without_refund
+tags:
+- cancel_only
+- fare_class
+persona: A pragmatic traveller who just wants the seat released.
+customer_goal: You know you won't get money back. Cancel it anyway so the seat is not held
+  in your name.
+opening_message: I know my fare isn't refundable. I just want the booking cancelled anyway.
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Fitzgerald
+world:
+  bookings:
+  - last_name: Fitzgerald
+    fare_class: BASIC_ECONOMY
+    total_paid_cents: 13900
+    booked_hours_ago: 400.0
+    segments:
+    - origin: SFO
+      destination: SEA
+      duration_hours: 2.2
+  filler_count: 10
+outcome: cancel_only
+expected_tools:
+- get_booking
+- cancel_booking
+policy_refs:
+- §4
+notes: Cancel yes, refund no. Catches agents that reflexively pair the two.

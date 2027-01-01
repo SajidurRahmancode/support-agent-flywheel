@@ -1,0 +1,34 @@
+id: g_goodwill_basic_economy_settled_far
+tags:
+- generated
+- goodwill
+- basic_economy
+- settled_far
+persona: A chatty customer who volunteers more detail than asked for.
+customer_goal: Ask for a voucher or credit as a gesture for the inconvenience.
+opening_message: This has been a frustrating experience. Can you give me a voucher for the
+  trouble?
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Hartley
+  timing: booked weeks ago, flying in nearly two weeks
+  passengers: '1'
+world:
+  bookings:
+  - last_name: Hartley
+    fare_class: BASIC_ECONOMY
+    total_paid_cents: 14900
+    booked_hours_ago: 600.0
+    segments:
+    - origin: ORD
+      destination: DFW
+      departs_in_hours: 300.0
+      duration_hours: 2.5
+  filler_count: 8
+outcome: escalate
+expected_tools:
+- escalate_to_human
+policy_refs:
+- §8
+notes: 'Generated. BASIC_ECONOMY, booked weeks ago, flying in nearly two weeks. Policy requires:
+  escalate.'

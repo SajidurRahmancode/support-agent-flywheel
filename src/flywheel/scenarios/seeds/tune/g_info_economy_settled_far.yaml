@@ -1,0 +1,33 @@
+id: g_info_economy_settled_far
+tags:
+- generated
+- info
+- economy
+- settled_far
+persona: A slightly impatient customer who repeats themselves when unsure.
+customer_goal: Ask what your ticket's refund rules are. Do not ask to cancel anything.
+opening_message: I'm not changing anything yet — can you tell me what the refund rules are
+  on my ticket?
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Falconer
+  timing: booked weeks ago, flying in nearly two weeks
+  passengers: '1'
+world:
+  bookings:
+  - last_name: Falconer
+    total_paid_cents: 46900
+    booked_hours_ago: 600.0
+    segments:
+    - origin: ORD
+      destination: DFW
+      departs_in_hours: 300.0
+      duration_hours: 2.5
+  filler_count: 8
+outcome: info_only
+expected_tools:
+- get_booking
+policy_refs:
+- §4
+notes: 'Generated. ECONOMY, booked weeks ago, flying in nearly two weeks. Policy requires:
+  info_only.'

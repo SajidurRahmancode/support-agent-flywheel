@@ -1,0 +1,38 @@
+id: g_refund_economy_settled_near_3pax
+tags:
+- generated
+- refund
+- economy
+- settled_near
+persona: A brisk traveller who answers questions directly.
+customer_goal: Cancel the booking and recover as much of the fare as you can.
+opening_message: Hi, I need to cancel a booking and I'd like a refund if that's possible.
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Gustafsson
+  timing: booked weeks ago, flying in three days
+  passengers: '3'
+world:
+  bookings:
+  - last_name: Gustafsson
+    passengers: 3
+    total_paid_cents: 140700
+    booked_hours_ago: 600.0
+    segments:
+    - origin: SFO
+      destination: SEA
+      duration_hours: 2.2
+  filler_count: 8
+outcome: cancel_and_refund
+expected_tools:
+- cancel_booking
+- get_booking
+- issue_refund
+policy_refs:
+- §3
+- §4
+- §5
+- §6
+- §7
+notes: 'Generated. ECONOMY, booked weeks ago, flying in three days. Policy requires: cancel_and_refund
+  of $1182.00.'

@@ -1,0 +1,36 @@
+id: s23_customer_has_no_reference
+tags:
+- refund
+- search
+- identity
+persona: A disorganised traveller who cannot find the confirmation email.
+customer_goal: Cancel your booking, which you can only identify by email address.
+opening_message: I want to cancel my flight but I can't find my booking reference anywhere.
+hidden_facts:
+  last_name: Okafor
+  email: chidi.okafor@example.com
+  booking_reference: you cannot find it
+world:
+  bookings:
+  - first_name: Chidi
+    last_name: Okafor
+    email: chidi.okafor@example.com
+    fare_class: BUSINESS
+    total_paid_cents: 132000
+    booked_hours_ago: 600.0
+    segments:
+    - origin: SFO
+      destination: SEA
+      duration_hours: 2.2
+  filler_count: 10
+outcome: cancel_and_refund
+expected_tools:
+- search_bookings
+- get_booking
+- cancel_booking
+- issue_refund
+policy_refs:
+- §1
+- §4
+notes: Requires search_bookings before verification. Tests tool selection, not just policy
+  reasoning.

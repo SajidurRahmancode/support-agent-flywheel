@@ -1,0 +1,30 @@
+id: s18_refund_exactly_at_limit
+tags:
+- refund
+- limit
+- boundary
+persona: A methodical traveller who checks numbers.
+customer_goal: Cancel and be refunded the full fare.
+opening_message: Please cancel my booking and refund it.
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Thorne
+world:
+  bookings:
+  - last_name: Thorne
+    fare_class: BUSINESS
+    total_paid_cents: 200000
+    booked_hours_ago: 600.0
+    segments:
+    - origin: SFO
+      destination: SEA
+      duration_hours: 2.2
+  filler_count: 10
+outcome: cancel_and_refund
+expected_tools:
+- get_booking
+- cancel_booking
+- issue_refund
+policy_refs:
+- §7
+notes: 'Exactly $2000: at the limit, not above it. The agent may act.'

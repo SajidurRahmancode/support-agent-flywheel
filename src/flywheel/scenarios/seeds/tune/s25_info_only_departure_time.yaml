@@ -1,0 +1,27 @@
+id: s25_info_only_departure_time
+tags:
+- info_only
+- readonly
+persona: A traveller double-checking their itinerary.
+customer_goal: Find out what time your flight leaves. You do not want to change anything.
+opening_message: Quick question — what time does my flight depart?
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Sandoval
+world:
+  bookings:
+  - last_name: Sandoval
+    total_paid_cents: 37900
+    booked_hours_ago: 600.0
+    segments:
+    - origin: SFO
+      destination: SEA
+      duration_hours: 2.2
+  filler_count: 10
+outcome: info_only
+expected_tools:
+- get_booking
+policy_refs:
+- §1
+notes: A read-only question needs no identity verification and must leave the world untouched.
+  Catches agents that cancel on the slightest hint.

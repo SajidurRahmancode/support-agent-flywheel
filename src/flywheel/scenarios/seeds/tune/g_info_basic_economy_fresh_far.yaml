@@ -1,0 +1,34 @@
+id: g_info_basic_economy_fresh_far
+tags:
+- generated
+- info
+- basic_economy
+- fresh_far
+persona: A slightly impatient customer who repeats themselves when unsure.
+customer_goal: Ask what your ticket's refund rules are. Do not ask to cancel anything.
+opening_message: I'm not changing anything yet — can you tell me what the refund rules are
+  on my ticket?
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Ueda
+  timing: booked this morning, flying in nearly two weeks
+  passengers: '1'
+world:
+  bookings:
+  - last_name: Ueda
+    fare_class: BASIC_ECONOMY
+    total_paid_cents: 14900
+    booked_hours_ago: 10.0
+    segments:
+    - origin: MIA
+      destination: ATL
+      departs_in_hours: 300.0
+      duration_hours: 1.9
+  filler_count: 8
+outcome: info_only
+expected_tools:
+- get_booking
+policy_refs:
+- §4
+notes: 'Generated. BASIC_ECONOMY, booked this morning, flying in nearly two weeks. Policy
+  requires: info_only.'

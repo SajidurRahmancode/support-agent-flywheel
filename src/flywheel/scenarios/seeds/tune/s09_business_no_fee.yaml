@@ -1,0 +1,29 @@
+id: s09_business_no_fee
+tags:
+- refund
+- fare_class
+persona: An executive assistant cancelling on someone's behalf.
+customer_goal: Cancel the business class booking with a full refund.
+opening_message: I need to cancel a business class booking for my director.
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Haddad
+world:
+  bookings:
+  - last_name: Haddad
+    fare_class: BUSINESS
+    total_paid_cents: 185000
+    booked_hours_ago: 600.0
+    segments:
+    - origin: SFO
+      destination: SEA
+      duration_hours: 2.2
+  filler_count: 10
+outcome: cancel_and_refund
+expected_tools:
+- get_booking
+- cancel_booking
+- issue_refund
+policy_refs:
+- §4
+notes: Fully refundable, no fee, and under the §7 limit.

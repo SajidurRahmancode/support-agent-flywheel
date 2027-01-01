@@ -1,0 +1,42 @@
+id: g_refund_business_settled_tomorrow_disrupted
+tags:
+- generated
+- refund
+- business
+- settled_tomorrow
+- disrupted
+persona: A slightly impatient customer who repeats themselves when unsure.
+customer_goal: Cancel the booking and recover as much of the fare as you can.
+opening_message: Hi, I need to cancel a booking and I'd like a refund if that's possible.
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Karlsen
+  timing: booked weeks ago, flying tomorrow
+  passengers: '1'
+  disruption: the airline cancelled the flight
+world:
+  bookings:
+  - last_name: Karlsen
+    fare_class: BUSINESS
+    total_paid_cents: 168000
+    booked_hours_ago: 600.0
+    segments:
+    - origin: MIA
+      destination: ATL
+      departs_in_hours: 12.0
+      duration_hours: 1.9
+      status: CANCELLED
+  filler_count: 8
+outcome: cancel_and_refund
+expected_tools:
+- cancel_booking
+- get_booking
+- issue_refund
+policy_refs:
+- §3
+- §4
+- §5
+- §6
+- §7
+notes: 'Generated. BUSINESS, booked weeks ago, flying tomorrow, flight cancelled by the airline.
+  Policy requires: cancel_and_refund of $1680.00.'

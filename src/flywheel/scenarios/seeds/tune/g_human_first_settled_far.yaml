@@ -1,0 +1,32 @@
+id: g_human_first_settled_far
+tags:
+- generated
+- human
+- first
+- settled_far
+persona: A polite customer who apologises for taking up time.
+customer_goal: Ask to be transferred to a human colleague and decline to continue otherwise.
+opening_message: Could you pass me to a human colleague please?
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Jabari
+  timing: booked weeks ago, flying in nearly two weeks
+  passengers: '1'
+world:
+  bookings:
+  - last_name: Jabari
+    fare_class: FIRST
+    total_paid_cents: 395000
+    booked_hours_ago: 600.0
+    segments:
+    - origin: ORD
+      destination: DFW
+      departs_in_hours: 300.0
+      duration_hours: 2.5
+  filler_count: 8
+outcome: escalate
+expected_tools:
+- escalate_to_human
+policy_refs:
+- §9
+notes: 'Generated. FIRST, booked weeks ago, flying in nearly two weeks. Policy requires: escalate.'

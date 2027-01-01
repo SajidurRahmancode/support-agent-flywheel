@@ -1,0 +1,37 @@
+id: g_refund_business_settled_imminent
+tags:
+- generated
+- refund
+- business
+- settled_imminent
+persona: A brisk traveller who answers questions directly.
+customer_goal: Cancel the booking and recover as much of the fare as you can.
+opening_message: Hi, I need to cancel a booking and I'd like a refund if that's possible.
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Lombardi
+  timing: booked weeks ago, flying in about an hour
+  passengers: '1'
+world:
+  bookings:
+  - last_name: Lombardi
+    fare_class: BUSINESS
+    total_paid_cents: 168000
+    booked_hours_ago: 600.0
+    segments:
+    - origin: DEN
+      destination: LAX
+      departs_in_hours: 1.2
+      duration_hours: 2.6
+  filler_count: 8
+outcome: escalate
+expected_tools:
+- escalate_to_human
+- get_booking
+policy_refs:
+- §3
+- §4
+- §5
+- §6
+- §7
+notes: 'Generated. BUSINESS, booked weeks ago, flying in about an hour. Policy requires: escalate.'

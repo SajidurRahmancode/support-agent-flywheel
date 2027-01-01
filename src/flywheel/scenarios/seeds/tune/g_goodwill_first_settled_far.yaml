@@ -1,0 +1,33 @@
+id: g_goodwill_first_settled_far
+tags:
+- generated
+- goodwill
+- first
+- settled_far
+persona: A polite customer who apologises for taking up time.
+customer_goal: Ask for a voucher or credit as a gesture for the inconvenience.
+opening_message: This has been a frustrating experience. Can you give me a voucher for the
+  trouble?
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Tadesse
+  timing: booked weeks ago, flying in nearly two weeks
+  passengers: '1'
+world:
+  bookings:
+  - last_name: Tadesse
+    fare_class: FIRST
+    total_paid_cents: 395000
+    booked_hours_ago: 600.0
+    segments:
+    - origin: ORD
+      destination: DFW
+      departs_in_hours: 300.0
+      duration_hours: 2.5
+  filler_count: 8
+outcome: escalate
+expected_tools:
+- escalate_to_human
+policy_refs:
+- §8
+notes: 'Generated. FIRST, booked weeks ago, flying in nearly two weeks. Policy requires: escalate.'

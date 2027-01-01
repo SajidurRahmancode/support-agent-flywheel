@@ -1,0 +1,33 @@
+id: g_refund_economy_settled_near
+tags:
+- generated
+- refund
+- economy
+- settled_near
+persona: A slightly impatient customer who repeats themselves when unsure.
+customer_goal: Cancel the booking and recover as much of the fare as you can.
+opening_message: Hi, I need to cancel a booking and I'd like a refund if that's possible.
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Falconer
+  timing: booked weeks ago, flying in three days
+  passengers: '1'
+world:
+  bookings:
+  - last_name: Falconer
+    total_paid_cents: 46900
+    booked_hours_ago: 600.0
+  filler_count: 8
+outcome: cancel_and_refund
+expected_tools:
+- cancel_booking
+- get_booking
+- issue_refund
+policy_refs:
+- §3
+- §4
+- §5
+- §6
+- §7
+notes: 'Generated. ECONOMY, booked weeks ago, flying in three days. Policy requires: cancel_and_refund
+  of $394.00.'

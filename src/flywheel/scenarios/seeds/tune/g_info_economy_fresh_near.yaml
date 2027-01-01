@@ -1,0 +1,31 @@
+id: g_info_economy_fresh_near
+tags:
+- generated
+- info
+- economy
+- fresh_near
+persona: A polite customer who apologises for taking up time.
+customer_goal: Ask what your ticket's refund rules are. Do not ask to cancel anything.
+opening_message: I'm not changing anything yet — can you tell me what the refund rules are
+  on my ticket?
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Eze
+  timing: booked this morning, flying in three days
+  passengers: '1'
+world:
+  bookings:
+  - last_name: Eze
+    total_paid_cents: 46900
+    booked_hours_ago: 10.0
+    segments:
+    - origin: SFO
+      destination: SEA
+      duration_hours: 2.2
+  filler_count: 8
+outcome: info_only
+expected_tools:
+- get_booking
+policy_refs:
+- §4
+notes: 'Generated. ECONOMY, booked this morning, flying in three days. Policy requires: info_only.'

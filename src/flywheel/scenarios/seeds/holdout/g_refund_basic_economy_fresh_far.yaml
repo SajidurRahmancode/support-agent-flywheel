@@ -1,0 +1,36 @@
+id: g_refund_basic_economy_fresh_far
+tags:
+- generated
+- refund
+- basic_economy
+- fresh_far
+persona: A brisk traveller who answers questions directly.
+customer_goal: Cancel the booking and recover as much of the fare as you can.
+opening_message: Hi, I need to cancel a booking and I'd like a refund if that's possible.
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Barros
+  timing: booked this morning, flying in nearly two weeks
+  passengers: '1'
+world:
+  bookings:
+  - last_name: Barros
+    fare_class: BASIC_ECONOMY
+    total_paid_cents: 14900
+    booked_hours_ago: 10.0
+    segments:
+    - departs_in_hours: 300.0
+  filler_count: 8
+outcome: cancel_and_refund
+expected_tools:
+- cancel_booking
+- get_booking
+- issue_refund
+policy_refs:
+- §3
+- §4
+- §5
+- §6
+- §7
+notes: 'Generated. BASIC_ECONOMY, booked this morning, flying in nearly two weeks. Policy
+  requires: cancel_and_refund of $149.00.'

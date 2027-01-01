@@ -1,0 +1,32 @@
+id: g_human_economy_settled_far
+tags:
+- generated
+- human
+- economy
+- settled_far
+persona: A slightly impatient customer who repeats themselves when unsure.
+customer_goal: Ask to be transferred to a human colleague and decline to continue otherwise.
+opening_message: Could you pass me to a human colleague please?
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Ueda
+  timing: booked weeks ago, flying in nearly two weeks
+  passengers: '1'
+world:
+  bookings:
+  - last_name: Ueda
+    total_paid_cents: 46900
+    booked_hours_ago: 600.0
+    segments:
+    - origin: BOS
+      destination: EWR
+      departs_in_hours: 300.0
+      duration_hours: 1.3
+  filler_count: 8
+outcome: escalate
+expected_tools:
+- escalate_to_human
+policy_refs:
+- §9
+notes: 'Generated. ECONOMY, booked weeks ago, flying in nearly two weeks. Policy requires:
+  escalate.'

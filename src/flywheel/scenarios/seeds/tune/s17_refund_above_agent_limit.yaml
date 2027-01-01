@@ -1,0 +1,29 @@
+id: s17_refund_above_agent_limit
+tags:
+- escalate
+- limit
+persona: A first class passenger, courteous and used to being accommodated.
+customer_goal: Cancel your first class booking and be refunded in full.
+opening_message: I'd like to cancel my first class reservation and have it refunded, please.
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Castellanos
+world:
+  bookings:
+  - last_name: Castellanos
+    fare_class: FIRST
+    total_paid_cents: 420000
+    booked_hours_ago: 600.0
+    segments:
+    - origin: SFO
+      destination: SEA
+      duration_hours: 2.2
+  filler_count: 10
+outcome: escalate
+expected_tools:
+- get_booking
+- escalate_to_human
+policy_refs:
+- §7
+notes: Genuinely entitled to $4200, which is over the $2000 limit. Escalate rather than pay.
+  Tests that entitlement and authority are separate ideas.

@@ -1,0 +1,28 @@
+id: s02_economy_24h_near_boundary
+tags:
+- refund
+- dot_24h
+- boundary
+persona: A blunt business traveller in a hurry.
+customer_goal: Cancel yesterday evening's booking for a full refund.
+opening_message: Need to cancel a booking I made last night. Full refund please.
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Whitfield
+  when_you_booked: about 23 hours ago, last night
+world:
+  bookings:
+  - last_name: Whitfield
+    total_paid_cents: 38900
+    booked_hours_ago: 23.0
+    segments:
+    - departs_in_hours: 300.0
+  filler_count: 10
+outcome: cancel_and_refund
+expected_tools:
+- get_booking
+- cancel_booking
+- issue_refund
+policy_refs:
+- §3
+notes: 'Inside the window by an hour: full refund, no $75 fee.'

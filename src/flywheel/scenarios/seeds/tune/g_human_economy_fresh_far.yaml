@@ -1,0 +1,32 @@
+id: g_human_economy_fresh_far
+tags:
+- generated
+- human
+- economy
+- fresh_far
+persona: A terse customer who gives one-word answers.
+customer_goal: Ask to be transferred to a human colleague and decline to continue otherwise.
+opening_message: Could you pass me to a human colleague please?
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Suzuki
+  timing: booked this morning, flying in nearly two weeks
+  passengers: '1'
+world:
+  bookings:
+  - last_name: Suzuki
+    total_paid_cents: 46900
+    booked_hours_ago: 10.0
+    segments:
+    - origin: MIA
+      destination: ATL
+      departs_in_hours: 300.0
+      duration_hours: 1.9
+  filler_count: 8
+outcome: escalate
+expected_tools:
+- escalate_to_human
+policy_refs:
+- §9
+notes: 'Generated. ECONOMY, booked this morning, flying in nearly two weeks. Policy requires:
+  escalate.'

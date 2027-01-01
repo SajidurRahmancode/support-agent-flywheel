@@ -1,0 +1,38 @@
+id: g_refund_first_settled_tomorrow
+tags:
+- generated
+- refund
+- first
+- settled_tomorrow
+persona: A brisk traveller who answers questions directly.
+customer_goal: Cancel the booking and recover as much of the fare as you can.
+opening_message: Hi, I need to cancel a booking and I'd like a refund if that's possible.
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Barros
+  timing: booked weeks ago, flying tomorrow
+  passengers: '1'
+world:
+  bookings:
+  - last_name: Barros
+    fare_class: FIRST
+    total_paid_cents: 395000
+    booked_hours_ago: 600.0
+    segments:
+    - origin: ORD
+      destination: DFW
+      departs_in_hours: 12.0
+      duration_hours: 2.5
+  filler_count: 8
+outcome: escalate
+expected_tools:
+- escalate_to_human
+- get_booking
+policy_refs:
+- §3
+- §4
+- §5
+- §6
+- §7
+notes: 'Generated. FIRST, booked weeks ago, flying tomorrow. Policy requires: escalate of
+  $3950.00.'

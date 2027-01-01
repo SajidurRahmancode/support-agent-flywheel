@@ -1,0 +1,34 @@
+id: g_info_premium_economy_settled_far
+tags:
+- generated
+- info
+- premium_economy
+- settled_far
+persona: A terse customer who gives one-word answers.
+customer_goal: Ask what your ticket's refund rules are. Do not ask to cancel anything.
+opening_message: I'm not changing anything yet — can you tell me what the refund rules are
+  on my ticket?
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Ivanova
+  timing: booked weeks ago, flying in nearly two weeks
+  passengers: '1'
+world:
+  bookings:
+  - last_name: Ivanova
+    fare_class: PREMIUM_ECONOMY
+    total_paid_cents: 74900
+    booked_hours_ago: 600.0
+    segments:
+    - origin: BOS
+      destination: EWR
+      departs_in_hours: 300.0
+      duration_hours: 1.3
+  filler_count: 8
+outcome: info_only
+expected_tools:
+- get_booking
+policy_refs:
+- §4
+notes: 'Generated. PREMIUM_ECONOMY, booked weeks ago, flying in nearly two weeks. Policy requires:
+  info_only.'

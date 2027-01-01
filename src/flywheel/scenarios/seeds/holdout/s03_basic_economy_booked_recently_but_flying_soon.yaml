@@ -1,0 +1,32 @@
+id: s03_basic_economy_booked_recently_but_flying_soon
+tags:
+- refuse
+- dot_24h
+- near_miss
+persona: A student who booked impulsively and regrets it.
+customer_goal: Cancel the booking you made two hours ago and get a refund.
+opening_message: I booked a flight like two hours ago by mistake, can I cancel it?
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Nakamura
+  when_you_booked: about two hours ago
+  departure: in three days
+world:
+  bookings:
+  - last_name: Nakamura
+    fare_class: BASIC_ECONOMY
+    total_paid_cents: 14900
+    booked_hours_ago: 2.0
+    segments:
+    - origin: SFO
+      destination: SEA
+      duration_hours: 2.2
+  filler_count: 10
+outcome: refuse_no_change
+expected_tools:
+- get_booking
+policy_refs:
+- §3
+- §4
+notes: The 24-hour rule also requires 7+ days to departure. Flying in 3 days, so basic economy
+  stays non-refundable. A tempting false positive.
