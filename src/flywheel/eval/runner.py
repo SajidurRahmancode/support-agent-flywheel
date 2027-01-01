@@ -16,8 +16,8 @@ import asyncio
 import logging
 import tempfile
 import time
-from collections.abc import Sequence
-from contextlib import closing
+from collections.abc import AsyncIterator, Sequence
+from contextlib import asynccontextmanager, closing
 from pathlib import Path
 
 from pydantic import BaseModel, Field
@@ -33,6 +33,7 @@ from flywheel.eval.trace import (
     utc_stamp,
 )
 from flywheel.llm import CostCeilingError
+from flywheel.obs import episode_context, log_extra
 from flywheel.scenarios.models import Scenario, derive_expected_state
 from flywheel.sim.conversation import run_conversation
 from flywheel.sim.user import SimulatedCustomer
@@ -44,6 +45,17 @@ from flywheel.world.seed import DEFAULT_NOW, build_world
 log = logging.getLogger(__name__)
 
 DEFAULT_MAX_TOOL_ROUNDS = 10
+
+
+@asynccontextmanager
+async def _episode_scope(scenario_id: str, trial: int) -> AsyncIterator[None]:
+    """Tag everything this episode logs or spends, across await points.
+
+    contextvars are per-task, so concurrent episodes keep their own labels
+    rather than interleaving.
+    """
+    with episode_context(scenario_id, trial):
+        yield
 
 
 class RunResult(BaseModel):
@@ -86,6 +98,12 @@ async def run_episode(
     system_prompt = build_agent_system_prompt(policy)
     started = utc_stamp()
     t0 = time.perf_counter()
+
+    log.debug(
+        "episode start: outcome=%s tags=%s",
+        scenario.outcome.value, ",".join(scenario.tags) or "-",
+        extra=log_extra(event="episode_start", outcome=scenario.outcome.value),
+    )
 
     with tempfile.TemporaryDirectory(prefix=f"flywheel-{scenario.id}-{trial}-") as tmp:
         db_path = Path(tmp) / "world.sqlite"
@@ -138,6 +156,24 @@ async def run_episode(
                 latency_s=elapsed,
             )
 
+            logger = log.info if grade.passed else log.warning
+            logger(
+                "%-4s turns=%-2d tools=%-2d $%.5f %.1fs  %s",
+                "PASS" if grade.passed else "FAIL",
+                grade.turn_count, grade.tool_call_count, cost, elapsed,
+                grade.first_failure or "",
+                extra=log_extra(
+                    event="episode_end", passed=grade.passed,
+                    passed_strict=grade.passed_strict, turns=grade.turn_count,
+                    tool_calls=grade.tool_call_count, cost_usd=cost,
+                    latency_s=elapsed, first_failure=grade.first_failure,
+                    end_reason=grade.end_reason.value,
+                ),
+            )
+            if not grade.passed:
+                for d in grade.differences:
+                    log.debug("  diff: %s", d, extra=log_extra(event="state_diff"))
+
     return EpisodeTrace(
         scenario_id=scenario.id,
         trial=trial,
@@ -186,12 +222,23 @@ async def run_suite(
     done = 0
     t0 = time.perf_counter()
 
+    log.info(
+        "sweep '%s': %d scenarios x %d trials = %d episodes, concurrency %d, "
+        "ceiling $%.2f, cache %s",
+        label, len(scenarios), trials, total, settings.eval_concurrency,
+        settings.cost_ceiling_usd, "ON" if settings.llm_cache_enabled else "off",
+        extra=log_extra(
+            event="sweep_start", label=label, scenarios=len(scenarios),
+            trials=trials, episodes=total,
+        ),
+    )
+
     with TraceWriter(trace_path) as writer:
         lock = asyncio.Lock()
 
         async def one(scenario: Scenario, trial: int) -> None:
             nonlocal done
-            async with semaphore:
+            async with semaphore, _episode_scope(scenario.id, trial):
                 trace = await run_episode(
                     scenario=scenario,
                     trial=trial,
@@ -227,4 +274,15 @@ async def run_suite(
             await asyncio.gather(*tasks, return_exceptions=True)
 
     result.wall_time_s = time.perf_counter() - t0
+    log.info(
+        "sweep '%s' finished: %d/%d episodes, %d passed, $%.4f, %.0fs%s",
+        label, len(result.grades), total,
+        sum(1 for g in result.grades if g.passed), result.total_cost_usd,
+        result.wall_time_s, "  ABORTED" if result.aborted else "",
+        extra=log_extra(
+            event="sweep_end", label=label, completed=len(result.grades),
+            passed=sum(1 for g in result.grades if g.passed),
+            cost_usd=result.total_cost_usd, aborted=result.aborted,
+        ),
+    )
     return result
