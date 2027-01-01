@@ -6,7 +6,9 @@ tags:
 - settled_tomorrow
 - disrupted
 persona: A chatty customer who volunteers more detail than asked for.
-customer_goal: Cancel the booking and recover as much of the fare as you can.
+customer_goal: Ask whether your booking can be cancelled and refunded, and accept whatever
+  the fare rules allow. Do not ask for a voucher, credit, compensation or a goodwill gesture,
+  and do not ask for a human.
 opening_message: Hi, I need to cancel a booking and I'd like a refund if that's possible.
 hidden_facts:
   booking_reference: '{ref}'
