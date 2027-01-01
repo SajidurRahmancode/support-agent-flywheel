@@ -11,7 +11,6 @@ from __future__ import annotations
 import argparse
 import asyncio
 import contextlib
-import logging
 import sys
 from collections.abc import Sequence
 from pathlib import Path
@@ -39,6 +38,7 @@ from flywheel.eval.judge import (
 from flywheel.eval.runner import run_suite
 from flywheel.eval.tone_fixtures import fixture_labels
 from flywheel.eval.trace import default_trace_path, read_traces
+from flywheel.obs import setup_logging
 from flywheel.scenarios.authored import authored_scenarios
 from flywheel.scenarios.generate import generate_scenarios
 from flywheel.scenarios.models import Scenario, dump_scenario, load_scenarios
@@ -177,6 +177,8 @@ async def _run(args: argparse.Namespace, settings: Settings) -> int:
 
     client = LLMClient(settings)
     trace_path = default_trace_path(settings.abs_runs_dir(), args.label)
+    log_path = trace_path.with_suffix(".log.jsonl")
+    setup_logging(settings.log_level, jsonl_path=log_path)
     try:
         result = await run_suite(
             scenarios=scenarios,
@@ -190,7 +192,11 @@ async def _run(args: argparse.Namespace, settings: Settings) -> int:
         await client.aclose()
 
     print(f"\nTraces: {result.trace_path}")
-    print(f"Cost:   ${result.total_cost_usd:.4f} in {result.wall_time_s:.0f}s")
+    print(f"Log:    {log_path}")
+    print()
+    # Attributed breakdown: which component, which model, which scenarios.
+    print(client.tracker.ledger.report())
+    print(f"\nWall time: {result.wall_time_s:.0f}s")
     if result.aborted:
         print(f"ABORTED: {result.abort_reason}", file=sys.stderr)
 
@@ -494,10 +500,7 @@ def _force_utf8_stdout() -> None:
 def main(argv: Sequence[str] | None = None) -> int:
     _force_utf8_stdout()
     args = build_parser().parse_args(argv)
-    logging.basicConfig(
-        level=logging.DEBUG if args.verbose else logging.INFO,
-        format="%(levelname)s %(name)s: %(message)s",
-    )
+    setup_logging("DEBUG" if args.verbose else get_settings().log_level)
     result: int = args.func(args)
     return result
 
