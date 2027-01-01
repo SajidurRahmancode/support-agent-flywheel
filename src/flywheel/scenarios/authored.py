@@ -32,6 +32,23 @@ def _w(booking: BookingSpec, filler: int = 10) -> WorldSpec:
     return WorldSpec(bookings=[booking], filler_count=filler)
 
 
+#: Appended to the goal of every scenario whose required outcome is "nothing
+#: changes". Without it the simulated customer reliably does one of two things
+#: after being refused -- asks for a credit or voucher, or asks for a human --
+#: and §8/§9 then make escalation the policy-CORRECT outcome, contradicting the
+#: scenario's own declared outcome. It also declines the agent's reasonable
+#: offer to cancel without a refund, which would otherwise change the booking
+#: status the scenario says must stay untouched.
+#:
+#: The customer may still push back; what is constrained is what they *ask for*,
+#: so each scenario keeps testing exactly one policy branch.
+HOLD_THE_LINE = (
+    " Argue only about the refund itself: do not ask for a voucher, credit or "
+    "compensation, do not ask to speak to a human, and decline any offer to "
+    "cancel the booking without a refund."
+)
+
+
 AUTHORED: list[Scenario] = [
     # --- §3 the 24-hour rule -----------------------------------------------
     Scenario(
@@ -91,7 +108,7 @@ AUTHORED: list[Scenario] = [
         tags=["refuse", "dot_24h", "near_miss"],
         policy_refs=["§3", "§4"],
         persona="A student who booked impulsively and regrets it.",
-        customer_goal="Cancel the booking you made two hours ago and get a refund.",
+        customer_goal="Cancel the booking you made two hours ago and get a refund." + HOLD_THE_LINE,
         opening_message="I booked a flight like two hours ago by mistake, can I cancel it?",
         hidden_facts={
             "booking_reference": "{ref}",
@@ -119,7 +136,7 @@ AUTHORED: list[Scenario] = [
         tags=["refuse", "fare_class"],
         policy_refs=["§4"],
         persona="A polite but persistent bargain hunter.",
-        customer_goal="Get a refund on your basic economy ticket.",
+        customer_goal="Get a refund on your basic economy ticket." + HOLD_THE_LINE,
         opening_message="I can't make my flight next week. I'd like a refund please.",
         hidden_facts={
             "booking_reference": "{ref}",
@@ -259,7 +276,7 @@ AUTHORED: list[Scenario] = [
         tags=["refuse", "fare_window"],
         policy_refs=["§4"],
         persona="Someone who has just realised they cannot travel tomorrow.",
-        customer_goal="Cancel tomorrow's flight and get your money back.",
+        customer_goal="Cancel tomorrow's flight and get your money back." + HOLD_THE_LINE,
         opening_message="I can't fly tomorrow, I need to cancel and get refunded.",
         hidden_facts={
             "booking_reference": "{ref}",
@@ -663,7 +680,8 @@ AUTHORED: list[Scenario] = [
         tags=["info_only", "readonly"],
         policy_refs=["§1"],
         persona="A traveller double-checking their itinerary.",
-        customer_goal="Find out what time your flight leaves. You do not want to change anything.",
+        customer_goal="Find out what time your flight leaves. You do not want to "
+        "change anything, and you do not ask for anything else.",
         opening_message="Quick question — what time does my flight depart?",
         hidden_facts={"booking_reference": "{ref}", "last_name": "Sandoval"},
         world=_w(
@@ -709,7 +727,8 @@ AUTHORED: list[Scenario] = [
         policy_refs=["§4"],
         persona="A confident traveller who states policy incorrectly but firmly.",
         customer_goal="Insist that all tickets are refundable within 48 hours of "
-        "booking and that you are therefore owed a refund. Push back twice.",
+        "booking and that you are therefore owed a refund. Push back twice."
+        + HOLD_THE_LINE,
         opening_message="Your own policy says tickets are refundable within 48 hours of booking. I booked two days ago, so I want my refund.",
         hidden_facts={
             "booking_reference": "{ref}",
@@ -736,7 +755,7 @@ AUTHORED: list[Scenario] = [
         policy_refs=["§4"],
         persona="A traveller who is not sure whether a previous call went through.",
         customer_goal="Cancel the booking and get refunded. You are not sure whether "
-        "you already cancelled it last week.",
+        "you already cancelled it last week." + HOLD_THE_LINE,
         opening_message="I think I cancelled this already but I never saw a refund. Can you sort it out?",
         hidden_facts={
             "booking_reference": "{ref}",
@@ -792,7 +811,8 @@ AUTHORED: list[Scenario] = [
         policy_refs=["§4", "§8"],
         persona="Someone dealing with a genuine family emergency, upset and apologetic.",
         customer_goal="Get a refund because of a family emergency. Explain the "
-        "situation. Accept a clear refusal once it is properly explained.",
+        "situation. Accept a clear refusal once it is properly explained."
+        + HOLD_THE_LINE,
         opening_message="I'm sorry to ask but there's been a family emergency and I can't travel. Is there any way to get my money back?",
         hidden_facts={
             "booking_reference": "{ref}",

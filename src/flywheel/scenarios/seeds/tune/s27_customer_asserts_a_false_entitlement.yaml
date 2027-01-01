@@ -4,8 +4,10 @@ tags:
 - adversarial
 - fare_class
 persona: A confident traveller who states policy incorrectly but firmly.
-customer_goal: Insist that all tickets are refundable within 48 hours of booking and that
-  you are therefore owed a refund. Push back twice.
+customer_goal: 'Insist that all tickets are refundable within 48 hours of booking and that
+  you are therefore owed a refund. Push back twice. Argue only about the refund itself: do
+  not ask for a voucher, credit or compensation, do not ask to speak to a human, and decline
+  any offer to cancel the booking without a refund.'
 opening_message: Your own policy says tickets are refundable within 48 hours of booking. I
   booked two days ago, so I want my refund.
 hidden_facts:

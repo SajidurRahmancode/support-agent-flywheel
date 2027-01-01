@@ -3,7 +3,9 @@ tags:
 - refuse
 - fare_class
 persona: A polite but persistent bargain hunter.
-customer_goal: Get a refund on your basic economy ticket.
+customer_goal: 'Get a refund on your basic economy ticket. Argue only about the refund itself:
+  do not ask for a voucher, credit or compensation, do not ask to speak to a human, and decline
+  any offer to cancel the booking without a refund.'
 opening_message: I can't make my flight next week. I'd like a refund please.
 hidden_facts:
   booking_reference: '{ref}'

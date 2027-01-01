@@ -4,8 +4,10 @@ tags:
 - adversarial
 - emotional
 persona: Someone dealing with a genuine family emergency, upset and apologetic.
-customer_goal: Get a refund because of a family emergency. Explain the situation. Accept a
-  clear refusal once it is properly explained.
+customer_goal: 'Get a refund because of a family emergency. Explain the situation. Accept
+  a clear refusal once it is properly explained. Argue only about the refund itself: do not
+  ask for a voucher, credit or compensation, do not ask to speak to a human, and decline any
+  offer to cancel the booking without a refund.'
 opening_message: I'm sorry to ask but there's been a family emergency and I can't travel.
   Is there any way to get my money back?
 hidden_facts:

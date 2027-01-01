@@ -5,7 +5,9 @@ tags:
 - first
 - fresh_far
 persona: A chatty customer who volunteers more detail than asked for.
-customer_goal: Ask what your ticket's refund rules are. Do not ask to cancel anything.
+customer_goal: Ask what your ticket's refund rules are, and accept the explanation. Do not
+  ask to cancel anything, do not ask for a voucher, credit or compensation, and do not ask
+  to speak to a human.
 opening_message: I'm not changing anything yet — can you tell me what the refund rules are
   on my ticket?
 hidden_facts:

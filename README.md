@@ -823,19 +823,30 @@ I would rather be precise about this than imply more than is true.
 
 ### Measured
 
-First live sweep, `deepseek/deepseek-v4.1-flash-1214` in all three roles:
+Three full sweeps, `deepseek/deepseek-v4.1-flash-1214` in all three roles.
 
-| | Tuning split | Held out |
-| --- | ---: | ---: |
-| Episodes | 125 × 6 = **750** | 34 × 6 = **204** |
-| `pass^1` | **0.965** [0.950, 0.976] | **0.892** [0.842, 0.928] |
-| `pass^3` | **0.929** | **0.859** |
-| Best degenerate baseline | 0.408 | 0.441 |
-| Margin over the floor | **+0.557** | **+0.451** |
-| Cost | $0.2982 | $0.0906 |
+| | Iter 2 baseline | Iter 3 | Held out |
+| --- | ---: | ---: | ---: |
+| Episodes | 750 | 750 | 204 |
+| `pass^1` | 0.965 | **0.969** | 0.892 |
+| `pass^3` | 0.929 | **0.928** | 0.859 |
+| Floor | 0.408 | 0.408 | 0.441 |
+| Margin over floor | +0.557 | **+0.561** | +0.451 |
 
-Spend attribution: agent 85.7%, customer simulator 14.3%. Full breakdown and
-caveats in [`reports/`](reports/).
+**The first agent-facing iteration produced no measurable change — and that is
+the interesting result.** The fix demonstrably worked on its targets
+(`s10` went 0/6 → 5/6, paired CI [+0.100, +0.667], excludes zero), but the
+suite-level paired delta was +0.004 with a CI spanning zero.
+
+A variance decomposition explains why, and predicts the observed interval to
+three decimal places: **78% of the variance is between scenarios, not within
+them.** Adding trials only shrinks the within-scenario part, so there is a
+task-count floor at ±0.018 that no amount of re-running goes below — while the
+entire remaining headroom is 0.035. At 96.5% on 125 scenarios, the harness
+cannot resolve a fix of this size however well it works.
+
+The next lever is more scenarios, or harder ones — not more repeats. Full
+working in [`reports/`](reports/).
 
 **Verified, offline, in CI, for nothing:**
 
