@@ -17,6 +17,7 @@ from typing import Any, Protocol
 from flywheel.agent.prompts import build_user_sim_prompt, strip_end_token, wants_end
 from flywheel.config import Settings
 from flywheel.llm import Completion
+from flywheel.obs import ROLE_CUSTOMER, role_context
 
 
 class SupportsComplete(Protocol):
@@ -59,12 +60,13 @@ class SimulatedCustomer:
         """Reply to the agent, in character."""
         self.messages.append({"role": "user", "content": agent_message})
 
-        completion = await self.client.complete(
-            model=self.settings.user_sim_model,
-            messages=[{"role": "system", "content": self.system_prompt}, *self.messages],
-            temperature=self.settings.user_sim_temperature,
-            max_tokens=self.settings.user_sim_max_tokens,
-        )
+        with role_context(ROLE_CUSTOMER):
+            completion = await self.client.complete(
+                model=self.settings.user_sim_model,
+                messages=[{"role": "system", "content": self.system_prompt}, *self.messages],
+                temperature=self.settings.user_sim_temperature,
+                max_tokens=self.settings.user_sim_max_tokens,
+            )
         self.completions.append(completion)
 
         raw = completion.content or ""
