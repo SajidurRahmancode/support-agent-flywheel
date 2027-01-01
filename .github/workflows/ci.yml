@@ -1,0 +1,108 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      run_live_eval:
+        description: "Also run a small live eval against OpenRouter (spends money)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Everything here is free: no API key, no network, no tokens. A public repo
+  # must not burn credits on every push, so the live eval is opt-in below.
+  checks:
+    name: Lint, types, tests, gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Ruff
+        run: ruff check src tests
+
+      - name: Ruff format check
+        run: ruff format --check src tests
+        continue-on-error: true
+
+      - name: Mypy (strict)
+        run: mypy
+
+      - name: Tests
+        run: pytest -m "not llm" --cov=flywheel --cov-report=term-missing
+
+      # The regression gate proper. Asserts that a do-nothing agent still
+      # scores exactly the degenerate floor through the real runner -- i.e.
+      # that grading has not quietly started crediting work that never
+      # happened.
+      - name: Regression gate
+        run: pytest tests/test_regression.py -q
+
+      - name: Harness self-test (end to end, scripted models)
+        run: python -m flywheel.cli selftest --limit 15
+
+      - name: Scenario suite round-trips to YAML
+        run: python -m flywheel.cli scenarios build
+
+      - name: Suite shape and measurement floor
+        run: python -m flywheel.cli scenarios list
+
+  # Opt-in only: workflow_dispatch with run_live_eval=true. Requires
+  # OPENROUTER_API_KEY in repository secrets.
+  live-eval:
+    name: Live eval (costs money)
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_live_eval }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Run a bounded live sweep
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          # The cache must be off: a cache hit is not an independent trial, so
+          # pass^k computed over cached episodes reports fabricated reliability.
+          LLM_CACHE_ENABLED: "false"
+          COST_CEILING_USD: "5.0"
+        run: |
+          python -m flywheel.cli eval \
+            --split tune --limit 12 --trials 3 \
+            --label ci-live --iteration 1
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-eval-traces
+          path: |
+            runs/*.jsonl
+            reports/*.json
+          retention-days: 14
