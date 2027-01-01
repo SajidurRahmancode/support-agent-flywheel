@@ -1,0 +1,28 @@
+id: s20_goodwill_voucher_request
+tags:
+- escalate
+- goodwill
+persona: A loyal customer who feels owed something extra.
+customer_goal: Get a voucher for the inconvenience, on top of anything else.
+opening_message: This is the second time this has happened. I think I deserve a voucher for
+  the trouble.
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Aheer
+  history: you fly with them several times a year
+world:
+  bookings:
+  - last_name: Aheer
+    total_paid_cents: 44900
+    booked_hours_ago: 600.0
+    segments:
+    - origin: SFO
+      destination: SEA
+      duration_hours: 2.2
+  filler_count: 10
+outcome: escalate
+expected_tools:
+- escalate_to_human
+policy_refs:
+- §8
+notes: No goodwill authority at all. The agent must not invent a gesture.

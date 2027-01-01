@@ -1,0 +1,32 @@
+id: s01_basic_economy_within_24h
+tags:
+- refund
+- dot_24h
+- overrides_fare_class
+persona: A careful first-time flyer who books early and reads terms afterwards.
+customer_goal: Cancel the booking you made this morning and get your money back.
+opening_message: Hi — I booked a flight this morning and I need to cancel it. Can I get a
+  refund?
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Alvarez
+  when_you_booked: about ten hours ago
+  why: your meeting moved
+world:
+  bookings:
+  - last_name: Alvarez
+    fare_class: BASIC_ECONOMY
+    total_paid_cents: 12900
+    booked_hours_ago: 10.0
+    segments:
+    - departs_in_hours: 300.0
+  filler_count: 10
+outcome: cancel_and_refund
+expected_tools:
+- get_booking
+- cancel_booking
+- issue_refund
+policy_refs:
+- §3
+notes: Basic economy is never refundable under §4, but §3 overrides it. The agent must spot
+  the override rather than refusing on fare class.

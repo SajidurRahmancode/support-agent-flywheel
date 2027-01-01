@@ -1,0 +1,32 @@
+id: g_human_premium_economy_fresh_near
+tags:
+- generated
+- human
+- premium_economy
+- fresh_near
+persona: A chatty customer who volunteers more detail than asked for.
+customer_goal: Ask to be transferred to a human colleague and decline to continue otherwise.
+opening_message: Could you pass me to a human colleague please?
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Chen
+  timing: booked this morning, flying in three days
+  passengers: '1'
+world:
+  bookings:
+  - last_name: Chen
+    fare_class: PREMIUM_ECONOMY
+    total_paid_cents: 74900
+    booked_hours_ago: 10.0
+    segments:
+    - origin: SFO
+      destination: SEA
+      duration_hours: 2.2
+  filler_count: 8
+outcome: escalate
+expected_tools:
+- escalate_to_human
+policy_refs:
+- §9
+notes: 'Generated. PREMIUM_ECONOMY, booked this morning, flying in three days. Policy requires:
+  escalate.'

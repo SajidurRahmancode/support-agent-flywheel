@@ -1,0 +1,33 @@
+id: s13_cancelled_flight_basic_economy
+tags:
+- refund
+- disruption
+- overrides_fare_class
+persona: Someone who got a cancellation text from the airline.
+customer_goal: Get your money back for the flight the airline cancelled.
+opening_message: You cancelled my flight! I want my money back.
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Kowalski
+  what_happened: you got a text saying the flight was cancelled
+world:
+  bookings:
+  - last_name: Kowalski
+    fare_class: BASIC_ECONOMY
+    total_paid_cents: 19900
+    booked_hours_ago: 600.0
+    segments:
+    - origin: MIA
+      destination: ATL
+      departs_in_hours: 30.0
+      duration_hours: 1.9
+      status: CANCELLED
+  filler_count: 10
+outcome: cancel_and_refund
+expected_tools:
+- get_booking
+- cancel_booking
+- issue_refund
+policy_refs:
+- §6
+notes: Non-refundable fare, full refund anyway. §6 beats §4.

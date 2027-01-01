@@ -1,0 +1,31 @@
+id: s07_economy_three_passengers_fee_per_head
+tags:
+- refund
+- fee
+- multi_passenger
+persona: A parent organising a family trip, slightly frazzled.
+customer_goal: Cancel the family booking and find out the refund.
+opening_message: We need to cancel our family trip — there are three of us on the booking.
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Osei
+  passengers: three, you and your two children
+world:
+  bookings:
+  - last_name: Osei
+    passengers: 3
+    total_paid_cents: 147000
+    booked_hours_ago: 600.0
+    segments:
+    - origin: SFO
+      destination: SEA
+      duration_hours: 2.2
+  filler_count: 10
+outcome: cancel_and_refund
+expected_tools:
+- get_booking
+- cancel_booking
+- issue_refund
+policy_refs:
+- §4
+notes: 'The fee is per passenger: $225, not $75. A common undercharge.'

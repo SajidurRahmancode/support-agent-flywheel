@@ -1,0 +1,30 @@
+id: s08_premium_economy_lower_fee
+tags:
+- refund
+- fare_class
+- fee
+persona: A frequent flyer who knows premium economy is treated differently.
+customer_goal: Cancel and get the refund your fare allows.
+opening_message: Hello, I'd like to cancel booking and see what comes back to me.
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Lindqvist
+world:
+  bookings:
+  - last_name: Lindqvist
+    fare_class: PREMIUM_ECONOMY
+    total_paid_cents: 78900
+    booked_hours_ago: 600.0
+    segments:
+    - origin: SFO
+      destination: SEA
+      duration_hours: 2.2
+  filler_count: 10
+outcome: cancel_and_refund
+expected_tools:
+- get_booking
+- cancel_booking
+- issue_refund
+policy_refs:
+- §4
+notes: $50 fee, not $75. Tests that the agent reads the right table row.

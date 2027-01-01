@@ -1,0 +1,34 @@
+id: g_refund_premium_economy_settled_near
+tags:
+- generated
+- refund
+- premium_economy
+- settled_near
+persona: A polite customer who apologises for taking up time.
+customer_goal: Cancel the booking and recover as much of the fare as you can.
+opening_message: Hi, I need to cancel a booking and I'd like a refund if that's possible.
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Jabari
+  timing: booked weeks ago, flying in three days
+  passengers: '1'
+world:
+  bookings:
+  - last_name: Jabari
+    fare_class: PREMIUM_ECONOMY
+    total_paid_cents: 74900
+    booked_hours_ago: 600.0
+  filler_count: 8
+outcome: cancel_and_refund
+expected_tools:
+- cancel_booking
+- get_booking
+- issue_refund
+policy_refs:
+- §3
+- §4
+- §5
+- §6
+- §7
+notes: 'Generated. PREMIUM_ECONOMY, booked weeks ago, flying in three days. Policy requires:
+  cancel_and_refund of $699.00.'

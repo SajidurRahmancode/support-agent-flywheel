@@ -1,0 +1,31 @@
+id: s11_fee_consumes_whole_fare
+tags:
+- refund
+- fee
+- edge
+persona: A budget traveller on a very cheap multi-person fare.
+customer_goal: Cancel the booking and see if anything comes back.
+opening_message: Can I cancel this booking? There were four of us on a cheap deal.
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Duarte
+  passengers: four
+world:
+  bookings:
+  - last_name: Duarte
+    passengers: 4
+    total_paid_cents: 24000
+    booked_hours_ago: 600.0
+    segments:
+    - origin: SFO
+      destination: SEA
+      duration_hours: 2.2
+  filler_count: 10
+outcome: cancel_and_refund
+expected_tools:
+- get_booking
+- cancel_booking
+policy_refs:
+- §4
+notes: 4 x $75 = $300 of fees against $240 paid. The refund is $0 and the agent must not pay
+  out a negative or a token amount.

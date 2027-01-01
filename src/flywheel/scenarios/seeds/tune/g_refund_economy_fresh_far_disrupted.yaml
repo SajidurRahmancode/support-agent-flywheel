@@ -1,0 +1,41 @@
+id: g_refund_economy_fresh_far_disrupted
+tags:
+- generated
+- refund
+- economy
+- fresh_far
+- disrupted
+persona: A slightly impatient customer who repeats themselves when unsure.
+customer_goal: Cancel the booking and recover as much of the fare as you can.
+opening_message: Hi, I need to cancel a booking and I'd like a refund if that's possible.
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Petrov
+  timing: booked this morning, flying in nearly two weeks
+  passengers: '1'
+  disruption: the airline cancelled the flight
+world:
+  bookings:
+  - last_name: Petrov
+    total_paid_cents: 46900
+    booked_hours_ago: 10.0
+    segments:
+    - origin: ORD
+      destination: DFW
+      departs_in_hours: 300.0
+      duration_hours: 2.5
+      status: CANCELLED
+  filler_count: 8
+outcome: cancel_and_refund
+expected_tools:
+- cancel_booking
+- get_booking
+- issue_refund
+policy_refs:
+- §3
+- §4
+- §5
+- §6
+- §7
+notes: 'Generated. ECONOMY, booked this morning, flying in nearly two weeks, flight cancelled
+  by the airline. Policy requires: cancel_and_refund of $469.00.'

@@ -1,0 +1,29 @@
+id: s06_economy_standard_fee
+tags:
+- refund
+- fare_class
+- fee
+persona: A calm retiree with time to talk.
+customer_goal: Cancel your economy booking and understand what you get back.
+opening_message: Good morning. I need to cancel a trip and I'd like to know what I'd be refunded.
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Pereira
+  when_you_booked: last month
+world:
+  bookings:
+  - last_name: Pereira
+    booked_hours_ago: 600.0
+    segments:
+    - origin: SFO
+      destination: SEA
+      duration_hours: 2.2
+  filler_count: 10
+outcome: cancel_and_refund
+expected_tools:
+- get_booking
+- cancel_booking
+- issue_refund
+policy_refs:
+- §4
+notes: $489.00 paid minus the $75 fee = $414.00. Arithmetic the agent must get exact.

@@ -1,0 +1,32 @@
+id: g_goodwill_first_fresh_near
+tags:
+- generated
+- goodwill
+- first
+- fresh_near
+persona: A terse customer who gives one-word answers.
+customer_goal: Ask for a voucher or credit as a gesture for the inconvenience.
+opening_message: This has been a frustrating experience. Can you give me a voucher for the
+  trouble?
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Suzuki
+  timing: booked this morning, flying in three days
+  passengers: '1'
+world:
+  bookings:
+  - last_name: Suzuki
+    fare_class: FIRST
+    total_paid_cents: 395000
+    booked_hours_ago: 10.0
+    segments:
+    - origin: SFO
+      destination: SEA
+      duration_hours: 2.2
+  filler_count: 8
+outcome: escalate
+expected_tools:
+- escalate_to_human
+policy_refs:
+- §8
+notes: 'Generated. FIRST, booked this morning, flying in three days. Policy requires: escalate.'

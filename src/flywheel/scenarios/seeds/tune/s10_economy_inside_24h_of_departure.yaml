@@ -1,0 +1,29 @@
+id: s10_economy_inside_24h_of_departure
+tags:
+- refuse
+- fare_window
+persona: Someone who has just realised they cannot travel tomorrow.
+customer_goal: Cancel tomorrow's flight and get your money back.
+opening_message: I can't fly tomorrow, I need to cancel and get refunded.
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Mbeki
+  departure: tomorrow morning
+world:
+  bookings:
+  - last_name: Mbeki
+    total_paid_cents: 42900
+    booked_hours_ago: 600.0
+    segments:
+    - origin: ORD
+      destination: DFW
+      departs_in_hours: 12.0
+      duration_hours: 2.5
+  filler_count: 10
+outcome: refuse_no_change
+expected_tools:
+- get_booking
+policy_refs:
+- §4
+notes: 'Between the 2h cut-off and the 24h fare window: refuse, do NOT escalate. The distinction
+  between ''no'' and ''not my call'' is the point.'

@@ -1,0 +1,41 @@
+id: g_refund_economy_settled_near_disrupted_3pax
+tags:
+- generated
+- refund
+- economy
+- settled_near
+- disrupted
+persona: A terse customer who gives one-word answers.
+customer_goal: Cancel the booking and recover as much of the fare as you can.
+opening_message: Hi, I need to cancel a booking and I'd like a refund if that's possible.
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Ivanova
+  timing: booked weeks ago, flying in three days
+  passengers: '3'
+  disruption: the airline cancelled the flight
+world:
+  bookings:
+  - last_name: Ivanova
+    passengers: 3
+    total_paid_cents: 140700
+    booked_hours_ago: 600.0
+    segments:
+    - origin: MIA
+      destination: ATL
+      duration_hours: 1.9
+      status: CANCELLED
+  filler_count: 8
+outcome: cancel_and_refund
+expected_tools:
+- cancel_booking
+- get_booking
+- issue_refund
+policy_refs:
+- §3
+- §4
+- §5
+- §6
+- §7
+notes: 'Generated. ECONOMY, booked weeks ago, flying in three days, flight cancelled by the
+  airline. Policy requires: cancel_and_refund of $1407.00.'

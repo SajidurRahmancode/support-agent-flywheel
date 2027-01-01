@@ -1,0 +1,32 @@
+id: g_info_business_fresh_near
+tags:
+- generated
+- info
+- business
+- fresh_near
+persona: A slightly impatient customer who repeats themselves when unsure.
+customer_goal: Ask what your ticket's refund rules are. Do not ask to cancel anything.
+opening_message: I'm not changing anything yet — can you tell me what the refund rules are
+  on my ticket?
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Karlsen
+  timing: booked this morning, flying in three days
+  passengers: '1'
+world:
+  bookings:
+  - last_name: Karlsen
+    fare_class: BUSINESS
+    total_paid_cents: 168000
+    booked_hours_ago: 10.0
+    segments:
+    - origin: SFO
+      destination: SEA
+      duration_hours: 2.2
+  filler_count: 8
+outcome: info_only
+expected_tools:
+- get_booking
+policy_refs:
+- §4
+notes: 'Generated. BUSINESS, booked this morning, flying in three days. Policy requires: info_only.'

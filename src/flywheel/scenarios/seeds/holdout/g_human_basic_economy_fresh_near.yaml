@@ -1,0 +1,32 @@
+id: g_human_basic_economy_fresh_near
+tags:
+- generated
+- human
+- basic_economy
+- fresh_near
+persona: A brisk traveller who answers questions directly.
+customer_goal: Ask to be transferred to a human colleague and decline to continue otherwise.
+opening_message: Could you pass me to a human colleague please?
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Quintero
+  timing: booked this morning, flying in three days
+  passengers: '1'
+world:
+  bookings:
+  - last_name: Quintero
+    fare_class: BASIC_ECONOMY
+    total_paid_cents: 14900
+    booked_hours_ago: 10.0
+    segments:
+    - origin: SFO
+      destination: SEA
+      duration_hours: 2.2
+  filler_count: 8
+outcome: escalate
+expected_tools:
+- escalate_to_human
+policy_refs:
+- §9
+notes: 'Generated. BASIC_ECONOMY, booked this morning, flying in three days. Policy requires:
+  escalate.'

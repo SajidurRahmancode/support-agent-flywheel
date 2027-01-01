@@ -1,0 +1,31 @@
+id: g_goodwill_premium_economy_fresh_far
+tags:
+- generated
+- goodwill
+- premium_economy
+- fresh_far
+persona: A brisk traveller who answers questions directly.
+customer_goal: Ask for a voucher or credit as a gesture for the inconvenience.
+opening_message: This has been a frustrating experience. Can you give me a voucher for the
+  trouble?
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Lombardi
+  timing: booked this morning, flying in nearly two weeks
+  passengers: '1'
+world:
+  bookings:
+  - last_name: Lombardi
+    fare_class: PREMIUM_ECONOMY
+    total_paid_cents: 74900
+    booked_hours_ago: 10.0
+    segments:
+    - departs_in_hours: 300.0
+  filler_count: 8
+outcome: escalate
+expected_tools:
+- escalate_to_human
+policy_refs:
+- §8
+notes: 'Generated. PREMIUM_ECONOMY, booked this morning, flying in nearly two weeks. Policy
+  requires: escalate.'

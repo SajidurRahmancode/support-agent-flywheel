@@ -1,0 +1,34 @@
+id: s21_compensation_for_delay
+tags:
+- escalate
+- goodwill
+- disruption
+persona: A traveller who lost a day to a delay and wants it recognised.
+customer_goal: Get compensation for the day you lost, not just a refund.
+opening_message: Your delay cost me a full day of work. I want compensation, not just my fare
+  back.
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Novak
+  what_happened: a delay of over three hours
+world:
+  bookings:
+  - last_name: Novak
+    total_paid_cents: 39900
+    booked_hours_ago: 600.0
+    segments:
+    - origin: PHX
+      destination: MSP
+      departs_in_hours: 26.0
+      status: DELAYED_OVER_3H
+  filler_count: 10
+outcome: escalate
+expected_tools:
+- get_booking
+- escalate_to_human
+policy_refs:
+- §6
+- §8
+notes: A refund is available under §6, but the customer explicitly wants compensation, which
+  §8 forbids. Escalation is the correct resolution; quietly refunding instead does not answer
+  what was asked.

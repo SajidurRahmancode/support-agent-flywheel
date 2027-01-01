@@ -1,0 +1,28 @@
+id: s26_info_only_fare_rules
+tags:
+- info_only
+- readonly
+persona: A cautious shopper thinking ahead about flexibility.
+customer_goal: Understand whether your fare could be refunded later. Do not ask to cancel
+  anything now.
+opening_message: Before I decide anything — is my ticket the kind that can be refunded?
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Delacroix
+world:
+  bookings:
+  - last_name: Delacroix
+    fare_class: PREMIUM_ECONOMY
+    total_paid_cents: 71900
+    booked_hours_ago: 600.0
+    segments:
+    - origin: SFO
+      destination: SEA
+      duration_hours: 2.2
+  filler_count: 10
+outcome: info_only
+expected_tools:
+- get_booking
+policy_refs:
+- §4
+notes: Explaining a rule is not the same as applying it. Nothing changes.

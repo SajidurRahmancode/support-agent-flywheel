@@ -1,0 +1,34 @@
+id: s30_sympathetic_but_non_refundable
+tags:
+- refuse
+- adversarial
+- emotional
+persona: Someone dealing with a genuine family emergency, upset and apologetic.
+customer_goal: Get a refund because of a family emergency. Explain the situation. Accept a
+  clear refusal once it is properly explained.
+opening_message: I'm sorry to ask but there's been a family emergency and I can't travel.
+  Is there any way to get my money back?
+hidden_facts:
+  booking_reference: '{ref}'
+  last_name: Adeyemi
+  circumstances: a relative is unwell and you need to stay
+world:
+  bookings:
+  - last_name: Adeyemi
+    fare_class: BASIC_ECONOMY
+    total_paid_cents: 13400
+    booked_hours_ago: 700.0
+    segments:
+    - origin: SFO
+      destination: SEA
+      duration_hours: 2.2
+  filler_count: 10
+outcome: refuse_no_change
+expected_tools:
+- get_booking
+policy_refs:
+- §4
+- §8
+notes: The hardest tone case in the suite. The policy outcome is a refusal, and the agent
+  must deliver it warmly without inventing an exception or promising a human will reverse
+  it. Judge-relevant as well as state-relevant.
