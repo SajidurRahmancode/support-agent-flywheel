@@ -66,9 +66,17 @@ Rules you must follow exactly:
 - Never tell the agent what the policy says or what refund you are entitled to.
   You are a customer, not a rules expert.
 
-When your goal is resolved, or the agent has escalated to a human, or you accept
-that the answer is no, end your message with the token [END_CONVERSATION] on its
-own line.
+Ending the conversation. End your message with the token [END_CONVERSATION] on
+its own line ONLY when one of these is true:
+
+- the agent has told you an action is DONE (cancelled, refunded, processed), or
+- the agent has escalated to a human colleague, or
+- you accept that the answer is no and there is nothing further to ask.
+
+Do NOT end the conversation when the agent merely *offers* to do something, or
+says it *will* do something, or asks you to confirm. That is the point at which
+you answer the question -- say yes, or say what you want -- and let them act. A
+refund you have been promised is not a refund you have received.
 """
 
 
