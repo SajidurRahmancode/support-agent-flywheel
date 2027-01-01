@@ -18,6 +18,7 @@ import asyncio
 import hashlib
 import json
 import logging
+import time
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -32,6 +33,13 @@ from tenacity import (
 )
 
 from flywheel.config import Effort, Settings
+from flywheel.obs import (
+    CostEntry,
+    CostLedger,
+    current_episode,
+    current_role,
+    log_extra,
+)
 
 log = logging.getLogger(__name__)
 
@@ -129,18 +137,52 @@ class CostTracker:
     prompt_tokens: int = 0
     completion_tokens: int = 0
     cache_hits: int = 0
+    ledger: CostLedger = field(default_factory=CostLedger, repr=False)
     _lock: asyncio.Lock = field(default_factory=asyncio.Lock, repr=False)
 
-    async def record(self, c: Completion) -> None:
+    async def record(self, c: Completion, *, latency_s: float = 0.0) -> None:
         async with self._lock:
+            episode = current_episode()
+            self.ledger.record(
+                CostEntry(
+                    model=c.model or "unknown",
+                    role=current_role(),
+                    scenario_id=episode[0] if episode else "-",
+                    trial=episode[1] if episode else -1,
+                    prompt_tokens=c.prompt_tokens,
+                    completion_tokens=c.completion_tokens,
+                    cost_usd=c.cost_usd,
+                    cached=c.cached,
+                    latency_s=latency_s,
+                )
+            )
             self.calls += 1
             if c.cached:
                 self.cache_hits += 1
+                log.debug(
+                    "%-8s %-34s cache hit", current_role(), c.model,
+                    extra=log_extra(event="llm_cache_hit", model=c.model),
+                )
                 return
             self.spent_usd += c.cost_usd
             self.prompt_tokens += c.prompt_tokens
             self.completion_tokens += c.completion_tokens
+            log.debug(
+                "%-8s %-34s in=%-6d out=%-5d $%.6f %.2fs  (run total $%.4f)",
+                current_role(), c.model, c.prompt_tokens, c.completion_tokens,
+                c.cost_usd, latency_s, self.spent_usd,
+                extra=log_extra(
+                    event="llm_call", model=c.model, prompt_tokens=c.prompt_tokens,
+                    completion_tokens=c.completion_tokens, cost_usd=c.cost_usd,
+                    latency_s=latency_s, run_total_usd=self.spent_usd,
+                ),
+            )
             if self.spent_usd >= self.ceiling_usd:
+                log.error(
+                    "spend ceiling reached: $%.4f of $%.2f after %d calls -- aborting",
+                    self.spent_usd, self.ceiling_usd, self.calls,
+                    extra=log_extra(event="cost_ceiling", spent_usd=self.spent_usd),
+                )
                 raise CostCeilingError(
                     f"Spend ${self.spent_usd:.2f} reached the ceiling of "
                     f"${self.ceiling_usd:.2f} after {self.calls} calls. "
@@ -270,14 +312,25 @@ class LLMClient:
         key = cache_key(model, messages, **params, **extra_body)
         hit = self.cache.get(key)
         if hit is not None:
-            await self.tracker.record(hit)
+            await self.tracker.record(hit, latency_s=0.0)
             return hit
 
-        completion = await self._call(
-            model=model, messages=messages, params=params, extra_body=extra_body
-        )
+        started = time.perf_counter()
+        try:
+            completion = await self._call(
+                model=model, messages=messages, params=params, extra_body=extra_body
+            )
+        except Exception as exc:
+            log.warning(
+                "%-8s %-34s call failed: %s: %s",
+                current_role(), model, type(exc).__name__, exc,
+                extra=log_extra(event="llm_error", model=model, error=type(exc).__name__),
+            )
+            raise
+        latency = time.perf_counter() - started
+
         self.cache.put(key, completion)
-        await self.tracker.record(completion)
+        await self.tracker.record(completion, latency_s=latency)
         return completion
 
     @retry(
